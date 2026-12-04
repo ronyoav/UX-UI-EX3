@@ -207,6 +207,12 @@ ul,ol{margin:0}
 .pbtn{border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-align:right;width:100%;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
 .pbtn small{color:var(--muted);font-weight:400}
 .pbtn.on{border-color:var(--blue);background:var(--tint)}
+.pbtn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.pbtn.main small{color:#DCE7FF}
+.panel .keys{font-size:13px;background:var(--tint);border-radius:8px;padding:8px 10px;color:var(--ink)}
+.panel kbd{font:700 12px Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff}
+.panel li .note{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.panel li .note button{color:var(--blue);font-weight:700;text-decoration:underline}
 .panel ol{padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
 .src{border-collapse:collapse;font-size:13px;width:100%}
 .src td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:top}
@@ -234,6 +240,12 @@ body.shot{background:var(--bg)}
 .shot .device-wrap{width:390px;height:844px}
 .shot .device{padding:0;border-radius:0;box-shadow:none;transform:none;width:390px;height:844px}
 .shot .screen{border-radius:0}
+
+/* full-screen mode for user tests: only the phone, as large as the display allows */
+body.full{background:#1B2230}
+.full .panel{display:none}
+.full .stage{padding:0;min-height:100vh}
+@media (min-width:541px){.full .panel-fab{display:none}}
 </style>
 </head>
 <body>
@@ -243,6 +255,8 @@ body.shot{background:var(--bg)}
     <span class="eyebrow">מטלה 3 · שלב א׳ · פרוטוטייפ</span>
     <h1>שירן: קביעת תור והגעה למרפאה</h1>
     <p>קונספט ב, "התור הבא שלך". המסך בגודל iPhone 15 (390×844), הטלפון של שירן. שמות הרופאים בדויים.</p>
+    <button class="pbtn main" data-a="full">מסך מלא לבדיקת משתמשים <small>מקש F</small></button>
+    <p class="keys">במסך מלא לוח ההדמיה מוסתר, והמנחה מפעיל/ה את ההדמיות מהמקלדת: <kbd>D</kbd> יום הביקור · <kbd>S</kbd> SMS תזכורת · <kbd>F</kbd> או <kbd>Esc</kbd> יציאה.</p>
     <h2>הדמיית זמן</h2>
     <button class="pbtn" data-a="toEve" data-time="0">ערב לפני <small>ד׳ 2.12 · 20:10</small></button>
     <button class="pbtn" data-a="toDay" data-time="1">יום הביקור <small>ה׳ 3.12 · 17:04</small></button>
@@ -252,7 +266,8 @@ body.shot{background:var(--bg)}
     <ol>
       <li>קבלת הפניה לאף אוזן גרון. קבעי תור, ועדיף קרוב לבית.</li>
       <li>קבעי תור למחר אצל רופאת המשפחה שלך.</li>
-      <li>עברי ל"יום הביקור" והגיעי מהבית עד לחדר.</li>
+      <li>עברי ל"יום הביקור" של התור שקבעת לרופאת המשפחה ותארי איך מגיעים.
+        <span class="note">המעבר: <button data-a="toDay">יום הביקור</button> או <kbd>D</kbd>. השעון זז ל-17:04 ביום ה׳, והתור של היום עולה לראש מסך הבית.</span></li>
       <li>חפשי תור לקרדיולוג עד 5 ק"מ מהבית. אם אין, מה עושים?</li>
       <li>החליפי את התור לאף אוזן גרון ליום אחר.</li>
     </ol>
@@ -773,11 +788,17 @@ const ACT={
   },
   toEve(){S.day=0;S.stack=[{v:'home',p:{}}];S.justBooked=null;closeSheet();render();$('#view').scrollTop=0},
   toDay(){
-    S.day=1;let a=upcoming().find(x=>x.d===1&&x.m==='f');
+    S.day=1;let a=upcoming().find(x=>x.d===1&&x.m==='f'&&x.doc==='levi')||upcoming().find(x=>x.d===1&&x.m==='f');
     if(!a){const L=doc('levi'),s=freeSlots(L).find(s=>s.d===1&&s.m==='f');if(s){a=bookSlot(L,s);toast(`לצורך ההדמיה נקבע תור אצל ד"ר נועה לוי היום ב-${s.t}`)}}
     S.stack=[{v:'home',p:{}}];S.justBooked=null;closeSheet();render();$('#view').scrollTop=0;
   },
   reset(){location.href=location.pathname},
+  full(){
+    const on=!document.body.classList.contains('full');
+    document.body.classList.toggle('full',on);$('#panel').classList.remove('open');fit();
+    if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+    if(!on&&document.fullscreenElement)document.exitFullscreen();
+  },
   panel(){$('#panel').classList.toggle('open')}
 };
 document.addEventListener('click',e=>{
@@ -788,11 +809,19 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q.text=e.target.value;showAC(e.target.value)}});
 document.addEventListener('keydown',e=>{
   if(e.target.id==='q'&&e.key==='Enter'){const f=$('#ac button');if(f)f.click();e.preventDefault()}
-  if(e.key==='Escape'){closeAC();closeSheet()}
+  if(e.key==='Escape'){closeAC();closeSheet();if(document.body.classList.contains('full'))ACT.full();return}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,textarea'))return;
+  /* e.code, not e.key, so the keys work with a Hebrew keyboard layout too */
+  const k={KeyF:'full',KeyD:'toDay',KeyS:'sms'}[e.code];
+  if(k){e.preventDefault();ACT[k]()}
 });
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('full')){document.body.classList.remove('full');fit()}});
 document.addEventListener('focusin',e=>{if(e.target.id==='q'&&S.q.spec)e.target.select()});
 
-function fit(){document.documentElement.style.setProperty('--s',Math.min(1,(innerHeight-40)/868))}
+function fit(){
+  const full=document.body.classList.contains('full');
+  document.documentElement.style.setProperty('--s',full?Math.min((innerHeight-16)/868,(innerWidth-16)/414):Math.min(1,(innerHeight-40)/868));
+}
 addEventListener('resize',fit);fit();
 
 /* ?demo=<state> opens a given screen directly (for static screenshots); ?shot=1 hides the frame and panel */
