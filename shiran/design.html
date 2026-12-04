@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מטלה 3 · שירן · מסכים, בנצ'מרק והחלטות עיצוב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+@page{size:A4;margin:13mm 14mm}
+:root{--blue:#2563EB;--ink:#17359A;--text:#24324D;--muted:#56657F;--tint:#EAF3FE;--line:#DCE4F0;--ok:#0F6B49;--ok-bg:#E2F4EC;--warn:#704400;--warn-bg:#FFF1D6;--bad:#B42318;
+  --fd:"Rubik","Segoe UI",Arial,sans-serif;--fb:"Assistant","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:var(--fb);color:var(--text);font-size:10.5pt;line-height:1.5;direction:rtl;background:#fff}
+@media screen{body{background:#E9EEF5}.page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:13mm 14mm;box-shadow:0 2px 10px rgba(0,0,0,.12)}}
+.page{break-after:page;display:flex;flex-direction:column;gap:5mm}
+.page:last-child{break-after:auto}
+h1,h2,h3,p{margin:0}
+h1{font:700 22pt/1.2 var(--fd);color:var(--ink)}
+h2{font:700 15pt/1.25 var(--fd);color:var(--ink)}
+h3{font:700 11pt/1.3 var(--fd);color:var(--ink)}
+.eyebrow{font-size:8.5pt;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.muted{color:var(--muted)}
+.ts{font-variant-numeric:tabular-nums;color:var(--muted);font-size:8.5pt;white-space:nowrap}
+.tag{display:inline-block;font-size:8pt;font-weight:700;padding:0 5px;border-radius:3px;background:var(--warn-bg);color:var(--warn);white-space:nowrap}
+.head{border-bottom:2px solid var(--ink);padding-bottom:4mm;display:flex;flex-direction:column;gap:2mm}
+.meta{display:flex;flex-wrap:wrap;gap:1mm 6mm;color:var(--muted);font-size:9.5pt}
+.boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.boxes div{border:1px solid var(--line);border-radius:6px;padding:3mm;font-size:9.5pt}
+.boxes b{font-family:var(--fd);color:var(--ink);display:block;margin-bottom:1mm}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:3mm;font-size:9.5pt}
+.flow div{border-radius:6px;padding:3mm}
+.flow .from{background:#FBE7E4}.flow .to{background:var(--ok-bg)}
+.flow h3{margin-bottom:1mm}
+.flow .from h3{color:#8E2A1D}.flow .to h3{color:var(--ok)}
+.prose{display:flex;flex-direction:column;gap:2mm;max-width:170mm}
+
+/* screens */
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;align-items:start}
+.scr{display:flex;flex-direction:column;gap:2mm;break-inside:avoid}
+.scr figure{margin:0;align-self:center;width:56mm;border:2.2mm solid #0E1116;border-radius:7mm;overflow:hidden;background:#0E1116}
+.scr img{display:block;width:100%;height:auto;border-radius:4.6mm}
+.scr .num{font:700 8.5pt var(--fd);color:var(--blue)}
+.scr h3{font-size:10.5pt}
+.scr p{font-size:9.5pt;line-height:1.5}
+.grp{display:flex;align-items:baseline;gap:3mm;border-bottom:1px solid var(--line);padding-bottom:1.5mm}
+.grp span{color:var(--muted);font-size:9pt}
+
+/* benchmark */
+table{border-collapse:collapse;width:100%;font-size:9pt}
+th,td{border-bottom:1px solid var(--line);padding:2.2mm 2mm;text-align:right;vertical-align:top}
+th{font:700 9pt var(--fd);color:var(--muted);border-bottom:1.5px solid var(--ink)}
+td:first-child{font-weight:700;color:var(--ink);width:27mm}
+td.took{background:#F3F8FF}
+.callout{background:var(--tint);border-radius:6px;padding:3mm 4mm;font-size:9.5pt;color:var(--ink)}
+
+/* palette */
+.sw{display:inline-block;width:9mm;height:9mm;border-radius:2mm;border:1px solid rgba(0,0,0,.08);vertical-align:middle}
+.pal td:first-child{width:auto}
+.pal td:nth-child(2){direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;font-size:8.5pt;white-space:nowrap;color:var(--text);font-weight:400}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.cols > div{display:flex;flex-direction:column;gap:2mm}
+ul.d{margin:0;padding-inline-start:5mm;display:flex;flex-direction:column;gap:1.5mm;font-size:9.5pt}
+.typo{display:flex;flex-direction:column;gap:1.5mm;border:1px solid var(--line);border-radius:6px;padding:3mm}
+.typo .r{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;border-bottom:1px dashed var(--line);padding-bottom:1mm}
+.typo .r:last-child{border:0}
+.foot{margin-top:auto;font-size:8.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
+</style>
+</head>
+<body>
+
+<!-- page 1: intro -->
+<section class="page">
+  <div class="head">
+    <span class="eyebrow">מטלה 3 · שלב א׳ · יצירת מסכים · משתמשת 1 מתוך 2</span>
+    <h1>שירן: קביעת תור לרופא והגעה למרפאה</h1>
+    <div class="meta"><span>יואב רון · דן סוננבליק</span><span>יסודות בממשק משתמש</span><span>דצמבר 2026</span></div>
+    <div class="meta"><span><b>קישור לפרוטוטייפ:</b> <a href="https://ronyoav.github.io/UX-UI-EX3/shiran/" dir="ltr" style="color:inherit">https://ronyoav.github.io/UX-UI-EX3/shiran/</a></span></div>
+  </div>
+
+  <div class="boxes">
+    <div><b>מי היא</b>מטופלת במכבי שקובעת תורים באפליקציה בנייד. בתצפית, קביעת תור לרופאת המשפחה נכשלה שלוש פעמים, ובביקור האחרון היא הסתובבה סביב הבניין עד שמצאה את המרפאה. <span class="ts">15:06 · 08:03</span></div>
+    <div><b>מה בנינו</b>פרוטוטייפ עובד של קונספט ב, "התור הבא שלך", שנבחר במטלת ההכנה. הוא מכסה את כל הדרך: הפניה, חיפוש, אישור, כרטיס תור, תזכורת ויום הביקור עד דלת החדר.</div>
+    <div><b>מכשיר ותוכן</b>iPhone 15, מסך 390×844 נקודות, בגודל אמיתי. כל התורים, המרחקים והכתובות מחושבים מהבית שלה ביפו. שמות הרופאים בדויים.</div>
+  </div>
+
+  <div class="flow">
+    <div class="from"><h3>היום (Flow 2 ממטלה 2)</h3>הזכאות נבדקת רק אחרי "זימון", "חיפוש תור אחר" מאפס את התהליך, וכרטיס התור מכיל רק כתובת. היא מצלמת מסך, מחפשת בגוגל ולפעמים מוותרת על התור. <span class="ts">01:19 · 15:40 · 11:41 · 21:22</span></div>
+    <div class="to"><h3>בפרוטוטייפ (Flow 1)</h3>ההפניה מגיעה עם תורים שבאמת פנויים לה, החיפוש מציג רק מה שזמין ואומר למה רופא הוסתר, וביום הביקור המסך מוביל אותה צעד אחר צעד עד החדר. <span class="tag">החלטה 1</span> <span class="tag">החלטה 2</span></div>
+  </div>
+
+  <div class="prose">
+    <h2>על מה המסכים נשענים</h2>
+    <p>כל החלטה במסכים מפנה למקור. <span class="tag">ת1</span> עד <span class="tag">ת3</span> הן התובנות ממטלה 1: זמינות שמתגלה מאוחר, תור שלא עונה על "איך אני מגיעה", ואמון שנשבר כשהדיגיטל נכשל. זמנים כמו <span class="ts">10:54</span> מפנים להקלטת הראיון והתצפית עם שירן מ-30.10.2026. "החלטה 1" ו"החלטה 2" הן החלטות המוצר ממטלה 2.</p>
+    <h2>תרחיש הפרוטוטייפ</h2>
+    <p>יום ד׳ 2.12, בשעה 20:10. לפני שבועיים רופאת המשפחה, ד"ר נועה לוי, נתנה לשירן הפניה לאף אוזן גרון. שירן פותחת את האפליקציה כדי לקבוע תור. הלוח שליד הטלפון בפרוטוטייפ מעביר את הזמן ל"יום הביקור" (יום ה׳ 3.12, 17:04) ושולח את ה-SMS של הערב שלפני, כדי שאפשר יהיה לבדוק את כל המסלול בישיבה אחת.</p>
+    <h2>מה במסמך</h2>
+    <p>עמודים 2–6: חמישה-עשר מסכים סטטיים מהפרוטוטייפ, לפי סדר המסלול. עמוד 7: בנצ'מרק של ממשקים דומים ומה לקחנו מכל אחד. עמוד 8: ההחלטה העיצובית, כלומר צבעוניות, טיפוגרפיה וסגנון, עם נימוק.</p>
+  </div>
+  <div class="foot">מטלה 3 · שירן · עמוד 1</div>
+</section>
+
+<!-- page 2 -->
+<section class="page">
+  <div class="grp"><h2>א. קביעת תור מתוך ההפניה</h2><span>המסלול הקצר: מה שהאפליקציה כבר יודעת מחכה לה</span></div>
+  <div class="screens">
+    <div class="scr"><figure><img src="screens/home.png" alt="מסך הבית"></figure><span class="num">מסך 1</span><h3>מסך הבית: ההפניה מגיעה עם תורים</h3>
+      <p>באפליקציה היום "להמשך טיפול" רק מציג את ההפניה. כאן ההפניה לאא"ג מגיעה עם שני תורים אמיתיים, "הכי מוקדם" ו"הכי קרוב לבית", ולכל אחד עיר ומרחק. כך הפשרה בין "מחר ברמת גן" לבין "שבוע הבא ביפו" ברורה לפני שהיא בוחרת. <span class="tag">ת1</span> <span class="ts">06:18 · 10:54</span></p>
+      <p>רופאת המשפחה מקבלת כרטיס משלו, עם שם, קומה וחדר, כי בתצפית שירן לא ידעה מי הרופאה שלה. <span class="ts">16:04 · 19:45</span></p></div>
+    <div class="scr"><figure><img src="screens/range.png" alt="בחירת מרחק"></figure><span class="num">מסך 2</span><h3>עד כמה רחוק מהבית?</h3>
+      <p>היא חיפשה לפי אזור מגורים <span class="ts">00:25</span>, אבל לפעמים שווה לנסוע רחוק יותר כדי לא לחכות חודשיים. <span class="ts">06:18</span> את הטווח משנים בלחיצה אחת, מ-5 ק"מ ועד כל הארץ, וההצעות במסך הבית מתעדכנות מיד.</p>
+      <p>ההחלטה מוצגת ב-bottom sheet, כלומר באזור שהאגודל מגיע אליו, ולא במסך נפרד.</p></div>
+    <div class="scr"><figure><img src="screens/confirm.png" alt="אישור התור"></figure><span class="num">מסך 3</span><h3>אישור: כל הבדיקות כבר עברו</h3>
+      <p>היום היא מגלה רק אחרי "זימון" ש"רופא אחר מטפל בך ברבעון זה". <span class="ts">15:06</span> כאן כל מה שנבדק מוצג לפני שהיא מאשרת, עם ✓ ירוק: התור פנוי לה, הרופא מקבל מטופלים חדשים וההפניה תצורף. <span class="tag">ת1</span></p>
+      <p>הכתובת, הקומה, החדר והמרחק מהבית כבר מופיעים, ולכן אין הפתעות בהמשך.</p></div>
+  </div>
+  <div class="foot">מטלה 3 · שירן · עמוד 2</div>
+</section>
+
+<!-- page 3 -->
+<section class="page">
+  <div class="grp"><h2>א. קביעת תור מתוך ההפניה (המשך)</h2><span>כרטיס התור מחליף את צילום המסך</span></div>
+  <div class="screens">
+    <div class="scr"><figure><img src="screens/card.png" alt="כרטיס תור"></figure><span class="num">מסך 4</span><h3>התור נקבע: כרטיס תור</h3>
+      <p>היום היא מצלמת מסך מיד אחרי שהיא קובעת תור, כי היא "לא זוכרת אף פעם" איפה רואים את הפרטים. <span class="ts">11:41</span> אחרי האישור היא מגיעה ישר לכרטיס, והפרטים נשלחים גם ב-SMS.</p>
+      <p>התאריך, השעה והחדר מופיעים בבלוק כהה בראש הכרטיס, כמו בכרטיס עלייה למטוס.</p></div>
+    <div class="scr"><figure><img src="screens/cardArrive.png" alt="איך מגיעים"></figure><span class="num">מסך 5</span><h3>איך מגיעים: עד דלת החדר</h3>
+      <p>כתובת, כניסה ("מרחוב יפת, ליד הסופר"), קומה ומעלית, נגישות וזמן הגעה, כולם במקום אחד. מתחת לפרטים יש איור של הכניסה ומפת קומה עם הדרך מהמעלית לחדר 12. <span class="tag">ת2</span> <span class="ts">05:40 · 08:03 · 08:45</span></p>
+      <p>הנגישות קיבלה שורה משלה, כי שירן העלתה את הנושא מיוזמתה. <span class="ts">09:07</span></p></div>
+    <div class="scr"><figure><img src="screens/sms.png" alt="SMS תזכורת"></figure><span class="num">מסך 6</span><h3>תזכורת בערב שלפני</h3>
+      <p>ה-SMS של הערב שלפני כבר קיים היום <span class="ts">02:37</span>, אבל יש בו רק תאריך וכתובת. בפרוטוטייפ הוא כולל קומה, חדר וכניסה, וקישור שפותח ישר את כרטיס התור. כך היא לא צריכה לזכור איפה הפרטים נמצאים באפליקציה. <span class="tag">החלטה 2</span></p></div>
+  </div>
+  <div class="foot">מטלה 3 · שירן · עמוד 3</div>
+</section>
+
+<!-- page 4 -->
+<section class="page">
+  <div class="grp"><h2>ב. חיפוש לכל דבר אחר</h2><span>אותו עיקרון: רק מה שפנוי לה, והסבר על כל מה שלא</span></div>
+  <div class="screens">
+    <div class="scr"><figure><img src="screens/ac.png" alt="השלמה אוטומטית"></figure><span class="num">מסך 7</span><h3>שדה חיפוש אחד</h3>
+      <p>בתצפית היא התלבטה בין השדות "סוג" ו"תחום טיפול", הקלידה "משפחה" בשדה הלא נכון ונאלצה לתקן. <span class="ts">14:32</span> כאן יש שדה אחד לתחומים ולשמות רופאים. "משפחה" מוצא את התחום ומראה שד"ר לוי היא הרופאה שלה. ההשלמה האוטומטית של הישוב מצאה חן בעיניה, ולכן השארנו את אותו דפוס.</p></div>
+    <div class="scr"><figure><img src="screens/search.png" alt="תוצאות חיפוש"></figure><span class="num">מסך 8</span><h3>רק תורים שפנויים לך</h3>
+      <p>"אם אני לא יכולה ללכת לרופא הזה, אז למה זה כתוב לי בכלל?" <span class="ts">10:54</span> הסינון קורה לפני הבחירה: לפי מרחק, ליד הבית או העבודה, ולפי ביקור פרונטלי או וידאו. <span class="tag">ת1</span></p>
+      <p>בכל כרטיס מופיעים עיר, ק"מ, קומה ועד ארבעה תורים, כך שאפשר לקבוע בלחיצה אחת. המיון "הכי מוקדם" או "הכי קרוב" מאפשר לה להחליט בעצמה מה חשוב לה יותר.</p></div>
+    <div class="scr"><figure><img src="screens/hidden.png" alt="רופאים שהוסתרו"></figure><span class="num">מסך 9</span><h3>למה רופא לא מופיע?</h3>
+      <p>מה שלא זמין לה מוסתר מראש, אבל לא נעלם בלי הסבר. בתחתית הרשימה כתוב כמה רופאים לא מוצגים, ו"למה?" פותח את הסיבה לכל אחד: לא מקבל מטופלים חדשים, או מטפל רק בילדים. <span class="ts">01:19</span></p>
+      <p>כך היא יודעת את זה לפני שהיא בוחרת, ולא מגלה רק בסוף, כמו בתצפית. <span class="tag">ת1</span></p></div>
+  </div>
+  <div class="foot">מטלה 3 · שירן · עמוד 4</div>
+</section>
+
+<!-- page 5 -->
+<section class="page">
+  <div class="grp"><h2>ב. חיפוש לכל דבר אחר (המשך)</h2><span>כשמשהו לא מסתדר, היא לא חוזרת להתחלה</span></div>
+  <div class="screens">
+    <div class="scr"><figure><img src="screens/family.png" alt="רופאת משפחה"></figure><span class="num">מסך 10</span><h3>רופאת המשפחה שלה</h3>
+      <p>בחיפוש "רופא/ת משפחה" מוצגת רק ד"ר לוי, עם תג "הרופאה שלך". שאר רופאי המשפחה מוסתרים עם ההסבר "ד"ר נועה לוי היא רופאת המשפחה שלך ברבעון הזה". זו ההודעה שחסמה אותה בתצפית אחרי "זימון", ועכשיו היא מופיעה לפני הבחירה. <span class="ts">15:06 · 16:04</span></p></div>
+    <div class="scr"><figure><img src="screens/empty.png" alt="אין תוצאות בטווח"></figure><span class="num">מסך 11</span><h3>אין תורים קרובים? יש דרך להמשיך</h3>
+      <p>היום מופיעה ההודעה "אין תור בזמן הקרוב" בלי תאריך חלופי, ו"חיפוש תור אחר" מוציא אותה מהתהליך. <span class="ts">15:40</span> כאן החיפוש נשמר, והמסך מציע להרחיב ל-15 ק"מ ומראה מה התור המוקדם ביותר שם. אפשר לעבור גם לתורים בשיחת וידאו.</p></div>
+    <div class="scr"><figure><img src="screens/taken.png" alt="תור שנתפס"></figure><span class="num">מסך 12</span><h3>תור שנתפס בזמן שבחרה</h3>
+      <p>גם עם סינון מראש, מישהו אחר יכול לקבוע את התור באותה שנייה. ההודעה אומרת מה קרה, מבטיחה שהחיפוש נשמר, ומציגה את התורים הבאים אצל אותו רופא. <span class="tag">ת1</span> <span class="tag">ת3</span></p>
+      <p>זו בדיוק נקודת הכשל שבה היום היא נזרקת להתחלה ולפעמים מוותרת על התור. <span class="ts">21:22</span></p></div>
+  </div>
+  <div class="foot">מטלה 3 · שירן · עמוד 5</div>
+</section>
+
+<!-- page 6 -->
+<section class="page">
+  <div class="grp"><h2>ג. יום הביקור</h2><span>היא בלחץ, ולכן המסך מראה רק את הצעד הבא</span></div>
+  <div class="screens">
+    <div class="scr"><figure><img src="screens/dayhome.png" alt="מסך הבית ביום הביקור"></figure><span class="num">מסך 13</span><h3>התור של היום בראש המסך</h3>
+      <p>ביום הביקור, התור מופיע בראש מסך הבית עם שעה, רופאה, קומה וחדר, וכפתור אחד: "הדרך לתור". היא לא צריכה לחפש את הפרטים או לפתוח צילום מסך. <span class="ts">11:41</span></p>
+      <p>הבלוק בצבע הכהה ביותר בפלטה, כי זה הדבר החשוב ביותר במסך באותו יום.</p></div>
+    <div class="scr"><figure><img src="screens/route.png" alt="הדרך לתור"></figure><span class="num">מסך 14</span><h3>הדרך לתור, צעד אחר צעד</h3>
+      <p>היא בלחץ לפני ביקור אצל רופא <span class="ts">02:29</span>, ולכן מוצג צעד אחד בכל פעם, בגופן גדול יותר משאר האפליקציה. הצעדים שכבר עשתה מסומנים ב-✓.</p>
+      <p>בראש המסך יש עדכון מהמרפאה על המדרגות הנעות, עם שעה ומקור. אלה המדרגות שתקעו אותה בקניון. <span class="tag">ת2</span> <span class="ts">08:45</span> בתחתית יש כפתור קבוע להתקשרות ישירה למרפאה. <span class="tag">ת3</span> <span class="ts">11:20</span></p></div>
+    <div class="scr"><figure><img src="screens/route3.png" alt="צעד מעלית"></figure><span class="num">מסך 15</span><h3>מעלית B לקומה 3</h3>
+      <p>הצעד שבו היום היא הלכה לאיבוד: מעליות הקניון לא עוצרות בקומה של המרפאה. <span class="ts">08:03 · 08:45</span> הצעד אומר באיזו מעלית לעלות ואיפה היא נמצאת, ומפת הקומה מראה את הדרך מהמעלית עד חדר 12.</p>
+      <p>ניווט ב-Waze מוביל לכניסה של המרפאה, לא רק לכתובת הקניון.</p></div>
+  </div>
+  <div class="foot">מטלה 3 · שירן · עמוד 6</div>
+</section>
+
+<!-- page 7: benchmark -->
+<section class="page">
+  <div class="head"><span class="eyebrow">בנצ'מרק</span><h2>ממשקים דומים ומה לקחנו מכל אחד</h2>
+    <p class="muted">בחרנו ממשקים שפותרים כל אחד חלק אחר מהמסלול של שירן: אפליקציית הקופה שהיא כבר מכירה, אפליקציות לקביעת תורים לרופאים בחו"ל, אפליקציות ניווט, וכרטיס עלייה למטוס בארנק הדיגיטלי.</p></div>
+  <table>
+    <thead><tr><th>ממשק</th><th>מה הוא עושה טוב</th><th>איפה הוא נופל (מול הצורך של שירן)</th><th>מה לקחנו, ואיפה</th></tr></thead>
+    <tbody>
+      <tr><td>אפליקציית מכבי (היום)</td><td>ברכה אישית וכניסה בזיהוי פנים ("עושה לב") <span class="ts">14:11</span>, קיצורים עגולים, אזורים "להמשך טיפול" ו"תורים עתידיים", ניווט תחתון קבוע.</td><td>הזכאות נבדקת רק אחרי "זימון" <span class="ts">15:06</span>, שני שדות חיפוש מבלבלים <span class="ts">14:32</span>, רופאת המשפחה קבורה בתוך "תיק רפואי" <span class="ts">19:45</span>, וכרטיס התור מכיל רק כתובת <span class="ts">08:03</span>.</td><td class="took">את כל השפה החזותית ומבנה מסך הבית, כדי שלא תצטרך ללמוד אפליקציה חדשה. שינינו רק את מה שנכשל בתצפית. <b>כל המסכים</b></td></tr>
+      <tr><td>Zocdoc</td><td>מסננים לפי ביטוח, תחום ומיקום לפני שמוצגות תוצאות, והתורים הפנויים מוצגים כבר בכרטיס הרופא ברשימה.</td><td>הסינון לפי ביטוח בודק זכאות כללית, לא מצבים אישיים כמו "רופא אחר מטפל בך ברבעון".</td><td class="took">תורים ישירות בכרטיס הרופא, וסינון לפני הבחירה. הוספנו הסבר "למה?" על מי שהוסתר. <b>מסכים 8, 9</b></td></tr>
+      <tr><td>Doctolib</td><td>שדה אחד לתחום או לשם רופא, תצוגת "הזמינות הקרובה" בכל רופא, ואפשרות לסנן ייעוץ בווידאו.</td><td>מתחיל תמיד ממסך חיפוש ריק, גם כשיש כבר הפניה פתוחה.</td><td class="took">שדה חיפוש אחד עם השלמה, ובחירה בין פרונטלי לווידאו. את נקודת הפתיחה לקחנו מההפניה ולא ממסך ריק. <b>מסכים 1, 7</b></td></tr>
+      <tr><td>Moovit</td><td>הוראות תחבורה צעד אחר צעד, הצעד הנוכחי בולט, והתראה כשמגיעים לתחנה.</td><td>נגמר בתחנה, ולא נכנס לבניין.</td><td class="took">הדרך לתור כרשימת צעדים שבה רק הצעד הנוכחי פתוח, עם פס התקדמות. המשכנו את המסלול פנימה, עד החדר. <b>מסכים 14, 15</b></td></tr>
+      <tr><td>Google Maps</td><td>מפות פנים של קניונים ומבנים גדולים, ותמונות רחוב שמראות איך נראה המקום.</td><td>לא יודע באיזו מעלית אפשר להגיע לקומה של המרפאה, ולא יודע על תקלה של היום.</td><td class="took">מפת קומה עם הדרך מהמעלית לחדר, ואיור של הכניסה. את התקלה היומית מעדכנת המרפאה עצמה. <b>מסכים 5, 15</b></td></tr>
+      <tr><td>כרטיס עלייה בארנק הדיגיטלי</td><td>כל פרטי הטיסה בכרטיס אחד, שמופיע במסך הנעילה ביום הטיסה ומתעדכן כשהשער משתנה.</td><td>לא רלוונטי לקביעת התור עצמה.</td><td class="took">כרטיס תור עם בלוק תאריך כהה, שעולה לראש מסך הבית ביום הביקור. שירן תיארה את התשלום בארנק הדיגיטלי כחוויה הכי "קלילה" שלה. <span class="ts">04:57</span> <b>מסכים 4, 13</b></td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>המסקנה מהבנצ'מרק:</b> הפתרונות הקיימים טובים בחלקים נפרדים. אפליקציות התורים מסננות טוב, ואפליקציות הניווט מובילות טוב. אף אחת מהן לא מחברת את קביעת התור להגעה. הפרוטוטייפ מחבר את שני החלקים בתוך האפליקציה שכבר מותקנת אצל שירן, ומשאיר את השפה החזותית שהיא מכירה.</div>
+  <div class="foot">מטלה 3 · שירן · עמוד 7</div>
+</section>
+
+<!-- page 8: design decision -->
+<section class="page">
+  <div class="head"><span class="eyebrow">החלטה עיצובית</span><h2>צבעוניות וסגנון: המשכיות, ולכל צבע תפקיד אחד</h2>
+    <p class="muted">ההחלטה המרכזית היא לא לעצב את מכבי מחדש. בסוף התצפית שירן אמרה "עד התור הכול סבבה" <span class="ts">21:00</span>, והברכה האישית "עושה לב" <span class="ts">14:11</span>. הבעיות שמצאנו היו בתהליך ובמידע, לא במראה. לכן השארנו את השפה החזותית של האפליקציה, לפי חוק Jakob: משתמשים מצפים שממשק יעבוד כמו ממשקים שהם כבר מכירים. השינוי הוא בכללים: לכל צבע יש תפקיד אחד, וכך היא לומדת מהר מה כל צבע אומר.</p></div>
+  <table class="pal">
+    <thead><tr><th></th><th>ערך</th><th>תפקיד</th><th>איפה במסכים</th><th>ניגודיות</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:#2563EB"></span></td><td>#2563EB</td><td>כל מה שאפשר ללחוץ עליו</td><td>כפתורים, תורים, קישורים, הטאב הפעיל</td><td>5.2:1 על לבן</td></tr>
+      <tr><td><span class="sw" style="background:#17359A"></span></td><td>#17359A</td><td>הכי חשוב במסך</td><td>כותרות, בלוק התאריך בכרטיס התור, התור של היום</td><td>10.4:1</td></tr>
+      <tr><td><span class="sw" style="background:#EAF3FE"></span></td><td>#EAF3FE</td><td>רקע להמלצה ולמידע</td><td>"הכי מוקדם", שדה החיפוש, הודעות מידע</td><td>טקסט כהה עליו 9.3:1</td></tr>
+      <tr><td><span class="sw" style="background:#E2F4EC;box-shadow:inset 0 0 0 3mm #E2F4EC,inset 0 0 0 9mm #0F6B49"></span></td><td>#0F6B49</td><td>רק אישור: "פנוי לך", "נקבע"</td><td>רשימת ✓ באישור, הפס "התור נקבע", צעדים שהושלמו</td><td>5.7:1 על הרקע הירוק</td></tr>
+      <tr><td><span class="sw" style="background:#FFF1D6;box-shadow:inset 0 0 0 3mm #FFF1D6,inset 0 0 0 9mm #704400"></span></td><td>#704400</td><td>שימי לב, משהו השתנה</td><td>תקלת נגישות בבניין, תור שנתפס, הפניה פתוחה</td><td>7.5:1 על הרקע הצהוב</td></tr>
+      <tr><td><span class="sw" style="background:#B42318"></span></td><td>#B42318</td><td>רק פעולה שאי אפשר לבטל</td><td>ביטול תור</td><td>6.6:1</td></tr>
+      <tr><td><span class="sw" style="background:#24324D"></span></td><td>#24324D · #56657F</td><td>טקסט ראשי ומשני</td><td>גוף הטקסט, פרטים משניים</td><td>12.8:1 · 5.9:1</td></tr>
+    </tbody>
+  </table>
+  <div class="cols">
+    <div>
+      <h3>למה הצבעים האלה</h3>
+      <ul class="d">
+        <li><b>כחול נשאר הצבע הראשי</b>, כי זה הצבע של האפליקציה שהיא כבר מכירה. הכחול הכהה שמור לדברים הכי חשובים במסך, כמו התור של היום, כדי שיבלטו גם במבט חטוף.</li>
+        <li><b>ירוק מופיע רק כשמשהו אושר.</b> היום חיווי "תרופה נרכשה" לא עקבי, והיא "לא יודעת למה זה לא כחול". <span class="ts">18:51</span> <span class="tag">ת3</span> לכן כל צבע סטטוס אומר דבר אחד בלבד.</li>
+        <li><b>אף צבע לא עומד לבד.</b> כל סטטוס מגיע עם אייקון וטקסט (✓, ⚠), וכל הצירופים עוברים ניגודיות AA (לפחות 4.5:1).</li>
+        <li><b>ערכת צבעים בהירה בלבד</b>, כמו האפליקציה היום, וגם כי ביום הביקור היא קוראת את המסך ברחוב, באור יום.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>טיפוגרפיה וסגנון</h3>
+      <div class="typo">
+        <div class="r"><span style="font:700 14pt var(--fd);color:var(--ink)">Rubik · כותרות</span><span class="ts">17–23pt במסך</span></div>
+        <div class="r"><span style="font:400 11pt var(--fb)">Assistant · גוף הטקסט</span><span class="ts">15–16.5pt</span></div>
+        <div class="r"><span style="font:700 12.5pt var(--fd);color:var(--ink)">צעד בדרך לתור</span><span class="ts">22pt / 17pt</span></div>
+      </div>
+      <ul class="d">
+        <li><b>שני גופנים עם תמיכה מלאה בעברית.</b> Rubik מעוגל ויציב לכותרות, ו-Assistant קריא בגדלים קטנים. שדה החיפוש בגודל 16.5, כדי שהמסך לא יעשה זום כשמתחילים להקליד.</li>
+        <li><b>במסך "הדרך לתור" הגופן גדול יותר</b> משאר האפליקציה, כי שם היא בלחץ ובתנועה. <span class="ts">02:29</span></li>
+        <li><b>כרטיסים לבנים מעוגלים, כפתורים בצורת גלולה וצל רך</b>, כמו באפליקציה היום. בכל מסך יש רק כפתור מלא אחד, וזה הצעד הבא.</li>
+        <li><b>מטרות לחיצה של 42–50 נקודות</b>, וההחלטות מופיעות בגיליון תחתון, קרוב לאגודל (חוק פיטס).</li>
+        <li><b>האיורים שטוחים ובאותה פלטה.</b> במוצר אמיתי הם יוחלפו בתמונה אמיתית של הכניסה לכל מרפאה.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">מטלה 3 · שירן · עמוד 8 · מבוסס על ראיון ותצפית מ-30.10.2026, מטלה 1 (תובנות 1–3) ומטלה 2 (Flows 1–2, החלטות 1–2)</div>
+</section>
+</body>
+</html>

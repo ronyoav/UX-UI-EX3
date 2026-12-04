@@ -1,1 +1,11 @@
 # UX-UI-EX3
+
+מטלה 3, שלב א׳: פרוטוטייפים עובדים לשתי המשתמשות.
+
+| משתמשת | פרוטוטייפ | מסמך |
+|---|---|---|
+| שירן (מטופלת, נייד 390×844) | [shiran/](https://ronyoav.github.io/UX-UI-EX3/shiran/) | [PDF](shiran/shiran-screens-benchmark-design.pdf) |
+| רייצ'ל (מדריכה, מחשב 1920×1080) | [rachel/](https://ronyoav.github.io/UX-UI-EX3/rachel/) | [PDF](rachel/rachel-screens-benchmark-design.pdf) |
+
+כל פרוטוטייפ הוא קובץ HTML אחד בלי תלויות, ואפשר גם לפתוח אותו ישירות בדפדפן.
+`design.html` בכל תיקייה הוא המקור של ה-PDF, ו-`screens/` מכילה את המסכים הסטטיים.

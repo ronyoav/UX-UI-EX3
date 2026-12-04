@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מטלה 3 · רייצ'ל · מסכים, בנצ'מרק והחלטות עיצוב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+@page{size:A4;margin:13mm 14mm}
+:root{--ink:#0F4C5A;--btn:#156C80;--text:#15212B;--muted:#52636F;--tint:#E3F1F4;--line:#D6DFE5;--ok:#106B45;--ok-bg:#DFF3E9;--warn:#6E4A00;--warn-bg:#FFF0CC;--bad:#A3302A;--mom:#8A4B12;--mom-bg:#FFF1E2;
+  --fd:"Rubik","Segoe UI",Arial,sans-serif;--fb:"Assistant","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:var(--fb);color:var(--text);font-size:10.5pt;line-height:1.5;direction:rtl;background:#fff}
+@media screen{body{background:#E6ECEF}.page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:13mm 14mm;box-shadow:0 2px 10px rgba(0,0,0,.12)}}
+.page{break-after:page;display:flex;flex-direction:column;gap:5mm}
+.page:last-child{break-after:auto}
+h1,h2,h3,p{margin:0}
+h1{font:700 22pt/1.2 var(--fd);color:var(--ink)}
+h2{font:700 15pt/1.25 var(--fd);color:var(--ink)}
+h3{font:700 11pt/1.3 var(--fd);color:var(--ink)}
+.eyebrow{font-size:8.5pt;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.muted{color:var(--muted)}
+.ts{font-variant-numeric:tabular-nums;color:var(--muted);font-size:8.5pt;white-space:nowrap}
+.tag{display:inline-block;font-size:8pt;font-weight:700;padding:0 5px;border-radius:3px;background:var(--warn-bg);color:var(--warn);white-space:nowrap}
+.head{border-bottom:2px solid var(--ink);padding-bottom:4mm;display:flex;flex-direction:column;gap:2mm}
+.meta{display:flex;flex-wrap:wrap;gap:1mm 6mm;color:var(--muted);font-size:9.5pt}
+.boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.boxes div{border:1px solid var(--line);border-radius:6px;padding:3mm;font-size:9.5pt}
+.boxes b{font-family:var(--fd);color:var(--ink);display:block;margin-bottom:1mm}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:3mm;font-size:9.5pt}
+.flow div{border-radius:6px;padding:3mm}
+.flow .from{background:#FBE7E4}.flow .to{background:var(--ok-bg)}
+.flow h3{margin-bottom:1mm}
+.flow .from h3{color:#8E2A1D}.flow .to h3{color:var(--ok)}
+.prose{display:flex;flex-direction:column;gap:2mm;max-width:170mm}
+
+/* screens */
+.shot{display:flex;flex-direction:column;gap:2mm;break-inside:avoid}
+.shot .cap{display:flex;align-items:baseline;gap:3mm}
+.shot .num{font:700 8.5pt var(--fd);color:var(--btn);white-space:nowrap}
+.shot figure{margin:0;align-self:center;width:144mm;border:1.8mm solid #10161C;border-radius:2.5mm;overflow:hidden;background:#10161C}
+.shot img{display:block;width:100%;height:auto}
+.shot .txt{display:grid;grid-template-columns:1fr 1fr;gap:5mm;font-size:9.3pt;line-height:1.48}
+.grp{display:flex;align-items:baseline;gap:3mm;border-bottom:1px solid var(--line);padding-bottom:1.5mm}
+.grp span{color:var(--muted);font-size:9pt}
+.tasks{border:1px solid var(--line);border-radius:6px;padding:3mm 4mm;font-size:9.3pt}
+.tasks ol{margin:1mm 0 0;padding-inline-start:5mm;display:flex;flex-direction:column;gap:1mm}
+
+/* benchmark */
+table{border-collapse:collapse;width:100%;font-size:8.8pt;line-height:1.42}
+th,td{border-bottom:1px solid var(--line);padding:1.9mm 1.8mm;text-align:right;vertical-align:top}
+th{font:700 9pt var(--fd);color:var(--muted);border-bottom:1.5px solid var(--ink)}
+td:first-child{font-weight:700;color:var(--ink);width:26mm}
+td.took{background:#EEF7F9}
+.callout{background:var(--tint);border-radius:6px;padding:3mm 4mm;font-size:9.5pt;color:var(--ink)}
+
+/* palette */
+.sw{display:inline-block;width:8mm;height:8mm;border-radius:2mm;border:1px solid rgba(0,0,0,.1);vertical-align:middle}
+.pal td:first-child{width:auto;white-space:nowrap}
+.pal th,.pal td{padding:1.3mm 1.6mm}
+.p10 ul.d{font-size:9pt;gap:1.1mm}
+.p10{gap:3.2mm}
+.p10 .head p{font-size:9.5pt}
+.pal td:nth-child(2){direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;font-size:8pt;white-space:nowrap;color:var(--text);font-weight:400;text-align:left}
+.pal td:last-child{white-space:nowrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.cols > div{display:flex;flex-direction:column;gap:2mm}
+ul.d{margin:0;padding-inline-start:5mm;display:flex;flex-direction:column;gap:1.4mm;font-size:9.3pt}
+.typo{display:flex;flex-direction:column;gap:1.5mm;border:1px solid var(--line);border-radius:6px;padding:3mm}
+.typo .r{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;border-bottom:1px dashed var(--line);padding-bottom:1mm}
+.typo .r:last-child{border:0}
+.foot{margin-top:auto;font-size:8.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
+</style>
+</head>
+<body>
+
+<!-- page 1: intro -->
+<section class="page">
+  <div class="head">
+    <span class="eyebrow">מטלה 3 · שלב א׳ · יצירת מסכים · משתמשת 2 מתוך 2</span>
+    <h1>רייצ'ל: תיעוד בתינוקייה במשמרת לילה</h1>
+    <div class="meta"><span>יואב רון · דן סוננבליק</span><span>יסודות בממשק משתמש</span><span>דצמבר 2026</span></div>
+    <div class="meta"><span><b>קישור לפרוטוטייפ:</b> <a href="https://ronyoav.github.io/UX-UI-EX3/rachel/" dir="ltr" style="color:inherit">https://ronyoav.github.io/UX-UI-EX3/rachel/</a></span></div>
+  </div>
+
+  <div class="boxes">
+    <div><b>מי היא</b>מדריכה ביחידה הפסיכיאטרית לאם ולתינוק. במשמרת היא מטפלת בתינוקות ומתעדת במחשב התינוקייה כל האכלה, החתלה ורחצה. <span class="ts">00:54 · 02:05</span> המחשב עומד בחדר, ואמהות עוברות לידו. <span class="ts">05:34</span></div>
+    <div><b>מה בנינו</b>פרוטוטייפ עובד של קונספט א, "לוח התינוקייה", שנבחר במטלת ההכנה. הוא מכסה משמרת לילה שלמה: נוכחות, תיעוד מהיר, בקשת עדכון כמות, הצגה לאם, עבודה בלי חיבור וסיכום למסירת משמרת.</div>
+    <div><b>מכשיר ותוכן</b>מחשב העמדה בתינוקייה, מסך 1920×1080 בגודל אמיתי. חמישה תינוקות עם כמויות, שעות ותוכניות האכלה שמתאימות לגילם. השמות בדויים.</div>
+  </div>
+
+  <div class="flow">
+    <div class="from"><h3>היום (Flow 4 ממטלה 2)</h3>כדי לרשום האכלה אחת עוברים שמונה צעדים, דרך תיק האם. <span class="ts">03:16</span> בעומס היא מחזיקה תינוק ביד אחת, ולכן הצוות כותב על דף נייר ומקליד אחר כך. <span class="ts">08:31 · 08:36</span> כשהמערכת קופאת מתקבל "access denied" <span class="ts">11:38</span>, ומול האם היא לא פותחת את המסך בכלל, כי רואים עליו סטטוס סיכון ואבחנה. <span class="ts">15:21</span></div>
+    <div class="to"><h3>בפרוטוטייפ (Flow 3)</h3>כל התינוקות על לוח אחד, כמו דף הנייר. האכלה נרשמת בשתי לחיצות, גם בדיעבד. המידע הרגיש מוסתר כברירת מחדל, ומצב תצוגה לאם מראה לה רק את הלילה של התינוק שלה. כשאין חיבור ממשיכים לתעד כרגיל. <span class="tag">ת4</span> <span class="tag">ת5</span> <span class="tag">החלטה 3</span></div>
+  </div>
+
+  <div class="prose">
+    <h2>על מה המסכים נשענים</h2>
+    <p><span class="tag">ת4</span> ו-<span class="tag">ת5</span> הן התובנות ממטלה 1: "התיעוד מתחרה בטיפול עצמו" ו"מסך קליני בחדר שבו נמצאת המטופלת". זמנים כמו <span class="ts">09:07</span> מפנים להקלטת הראיון עם רייצ'ל מ-14.11.2026. "החלטה 3" היא החלטת המוצר ממטלה 2. שם בחרנו במצב תצוגה למטופלת כפיצ'ר המרכזי, ובפרוטוטייפ מימשנו גם את שני הרעיונות האחרים שנבחנו באותה החלטה: תיעוד מהיר בדיעבד ועבודה בלי חיבור.</p>
+    <h2>תרחיש הפרוטוטייפ</h2>
+    <p>משמרת לילה, ליל ה׳–ו׳ 3–4.12, בשעה 01:32. רייצ'ל התחילה ב-23:00 וסימנה נוכחות של חמשת התינוקות ב-23:10. ארבעה תינוקות בתינוקייה ואחד בחדר עם אמא שלו. ליד המסך יש לוח עם חמש משימות לבדיקה, ובסופו כפתור "סיום משמרת" שמריץ את שאר הלילה ומגיע ל-06:50, לסיכום ולמסירה.</p>
+    <h2>מה במסמך</h2>
+    <p>עמודים 2–8: שלושה-עשר מסכים סטטיים מהפרוטוטייפ, לפי סדר המשמרת. עמוד 9: בנצ'מרק של ממשקים דומים ומה לקחנו מכל אחד. עמוד 10: ההחלטה העיצובית, כלומר צבעוניות, טיפוגרפיה וסגנון, עם נימוק.</p>
+  </div>
+  <div class="foot">מטלה 3 · רייצ'ל · עמוד 1</div>
+</section>
+
+<!-- page 2 -->
+<section class="page">
+  <div class="grp"><h2>א. הלוח ותיעוד מהיר</h2><span>שתי לחיצות במקום שמונה צעדים, עם תינוק ביד</span></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 1</span><h3>לוח התינוקייה: כל התינוקות במבט אחד</h3></div>
+    <figure><img src="screens/board.png" alt="לוח התינוקייה"></figure>
+    <div class="txt"><p>הלוח בנוי כמו דף הנייר שהצוות כבר מנהל: שורה לכל תינוק ועמודה לכל סוג אירוע. <span class="ts">08:36</span> מה שהיום דורש כניסה לתיק של כל אם, כאן גלוי מיד: מתי אכל, מתי האכלה הבאה לפי התוכנית, מתי הוחתל ואם הוא ישן. <span class="tag">ת4</span> <span class="ts">03:16 · 05:03</span></p>
+      <p>הרשימה כוללת תמיד את כל התינוקות במשמרת, גם את מי שנמצא בחדר עם האם. בסוף כל שורה יש כפתורי תיעוד מהיר. סטטוס סיכון, משקל ואבחנה לא מופיעים כברירת מחדל, וההערה בתחתית הלוח מסבירה למה. <span class="tag">ת5</span> <span class="ts">05:25</span></p></div></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 2</span><h3>תיעוד האכלה בצד המסך</h3></div>
+    <figure><img src="screens/feed.png" alt="תיעוד האכלה"></figure>
+    <div class="txt"><p>לחיצה על "האכלה" פותחת מגירה, והלוח נשאר גלוי לידה. מה אכל, כמה ומתי, והכול בכפתורים גדולים בלי הקלדה, כי ביד השנייה יש תינוק. <span class="ts">08:31</span> הכמות המתוכננת כבר מסומנת, עם שורה שאומרת מי עדכן אותה ומתי.</p>
+      <p>הכמויות הן התוכנית ועוד או פחות 30 מ"ל, כך שרוב ההאכלות נרשמות בלי לגעת ב"אחר". בתחתית המגירה מופיע "הלילה של נועם", כדי שיהיה קל לראות אם משהו כבר נרשם על ידי מישהי אחרת. <span class="ts">02:05</span></p></div></div>
+  <div class="foot">מטלה 3 · רייצ'ל · עמוד 2</div>
+</section>
+
+<!-- page 3 -->
+<section class="page">
+  <div class="grp"><h2>א. הלוח ותיעוד מהיר (המשך)</h2><span>בלי חלונות אישור, ועם השעה האמיתית של האירוע</span></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 3</span><h3>נשמר, ואפשר לבטל</h3></div>
+    <figure><img src="screens/saved.png" alt="נשמר עם ביטול"></figure>
+    <div class="txt"><p>אחרי "שמירה" אין חלון "האם את בטוחה?". השורה בלוח מתעדכנת מיד, וההאכלה הבאה מחושבת מחדש. למטה מופיעה הודעה עם מה שנשמר וכפתור "ביטול" למשך שמונה שניות.</p>
+      <p>"if we have a baby crying, I'm not going to go into the computer and leave the baby" <span class="ts">09:07</span> כל אישור נוסף הוא עוד שנייה מול המסך. אם טעתה, הביטול מתקן את זה בלחיצה אחת. <span class="tag">ת4</span></p></div></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 4</span><h3>תיעוד בדיעבד: "מתי" הוא חלק מהטופס</h3></div>
+    <figure><img src="screens/other.png" alt="שעה אחרת"></figure>
+    <div class="txt"><p>במערכת היום אפשר להזין את השעה שבה האירוע קרה בפועל. <span class="ts">10:29</span> כאן זה לא שדה נסתר אלא שורה קבועה: עכשיו, לפני 15 דקות, לפני 30 דקות, ולכל כפתור מוצגת השעה שהוא ירשום. "שעה אחרת" פותח שדה של ארבע ספרות.</p>
+      <p>כך מה שנכתב קודם על הנייר, או מה שקרה כשהיא הרגיעה תינוק, נרשם בשעה הנכונה ולא בשעה שבה הגיעה למחשב. <span class="ts">08:46</span></p></div></div>
+  <div class="foot">מטלה 3 · רייצ'ל · עמוד 3</div>
+</section>
+
+<!-- page 4 -->
+<section class="page">
+  <div class="grp"><h2>ב. כשהכמות כבר לא מספיקה</h2><span>בקשה מסודרת במקום לחפש אחות במסדרון</span></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 5</span><h3>"עדיין רעב? בקשת עדכון כמות"</h3></div>
+    <figure><img src="screens/request.png" alt="בקשת עדכון כמות"></figure>
+    <div class="txt"><p>כשתינוק גדל והדיאטנית לא עדכנה את הכמות, הצוות רואה שהוא עדיין רעב ופונה לאחיות. <span class="ts">09:39 · 10:05</span> הקישור יושב מתחת לכפתור השמירה, בדיוק ברגע שבו היא רואה שהבקבוק נגמר.</p>
+      <p>בבקשה היא מסמנת מה ראתה (סיים הכול, בוכה אחרי האכלה, מתעורר לפני הזמן) ובוחרת כמות מוצעת. הבקשה נשלחת לאחראית המשמרת ולדיאטנית, והמסך אומר במפורש שעד האישור התינוק ממשיך לקבל את הכמות המתוכננת.</p></div></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 6</span><h3>סטטוס הבקשה על השורה</h3></div>
+    <figure><img src="screens/requested.png" alt="בקשה נשלחה"></figure>
+    <div class="txt"><p>השורה של נועם מקבלת תג: נשלחה, ואחרי כמה שניות "נראתה ✓✓". את הבעיה הזאת היא תיארה בהחלפות משמרת: האחראית לא תמיד רואה את הבקשה, ויום לפני "everyone's panicked". <span class="ts">06:36</span></p>
+      <p>הסימון בשני וי הוא אותו סימון שהיא מכירה מקבוצת ה-WhatsApp של הצוות, שבה התיאום קורה היום בפועל. <span class="ts">07:31</span> כשהכמות מאושרת, התוכנית בשורה מתעדכנת.</p></div></div>
+  <div class="foot">מטלה 3 · רייצ'ל · עמוד 4</div>
+</section>
+
+<!-- page 5 -->
+<section class="page">
+  <div class="grp"><h2>ג. מסך שאפשר לפתוח מול האם</h2><span>המידע הרגיש מוסתר, ומוצג רק כשמבקשים ולזמן קצר</span></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 7</span><h3>מידע קליני: לחצי, ראי, והוא נעלם</h3></div>
+    <figure><img src="screens/clin.png" alt="מידע קליני מוצג"></figure>
+    <div class="txt"><p>היום סטטוס הסיכון האדום/ירוק, המשקל והאבחנה מופיעים ברשימה תמיד, על מחשב שעומד בתינוקייה. <span class="ts">05:25 · 05:34 · 14:40</span> חלק מהאמהות לא יודעות שהסטטוס קיים, וחשיפה שלו מביכה. <span class="ts">14:29</span> <span class="tag">ת5</span></p>
+      <p>כאן העמודות נפתחות רק בלחיצה. הן צבועות בגוון אדום, ופס מעל הלוח מזכיר לוודא שאין אם ליד העמדה. אחרי 30 שניות הן נסגרות לבד, והכפתור בראש המסך סופר לאחור. מי שהשאירה אותן פתוחות לא חושפת אותן לכל המשמרת.</p></div></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 8</span><h3>מצב תצוגה לאם: בחירת התינוק</h3></div>
+    <figure><img src="screens/momPick.png" alt="בחירת תינוק לתצוגה"></figure>
+    <div class="txt"><p>כשאם שואלת מתי התינוק אכל או ישן, רייצ'ל רוצה להראות לה בדיוק איפה זה מתועד. <span class="ts">14:09</span> כפתור "מצב תצוגה לאם" נמצא תמיד בראש המסך, בצבע ענבר משלו. <span class="tag">החלטה 3</span></p>
+      <p>החלון אומר מראש מה יוצג ומה לא: רק התינוק שנבחר, בגופן גדול, בלי מידע על האם ועל שאר התינוקות. אם המידע הקליני היה פתוח, הוא נסגר ברגע שנכנסים למצב הזה.</p></div></div>
+  <div class="foot">מטלה 3 · רייצ'ל · עמוד 5</div>
+</section>
+
+<!-- page 6 -->
+<section class="page">
+  <div class="grp"><h2>ג. מול האם (המשך) · ד. כשאין חיבור</h2><span>במקום להקריא מהנייר, ובמקום לחזור לנייר</span></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 9</span><h3>"הלילה של מיקה"</h3></div>
+    <figure><img src="screens/mother.png" alt="מצב תצוגה לאם"></figure>
+    <div class="txt"><p>היום היא נמנעת מלפתוח את המערכת מול האם ומקריאה לה מדף הנייר: "I really try to avoid having anything on the computer open". <span class="ts">14:52 · 15:21</span> כאן המסך כולו מוקדש לתינוק אחד: מתי אכל לאחרונה וכמה, מתי נרדם, כמה האכלות היו מאז 23:00, ורשימת הלילה בשעות גדולות. <span class="tag">ת5</span></p>
+      <p>המסגרת הענברית והתג "מצב תצוגה לאם" מבהירים לשתיהן שזה מסך אחר. אין בו כפתורי תיעוד, ויוצאים ממנו רק ב"סיום התצוגה".</p></div></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 10</span><h3>אין חיבור, ממשיכים לתעד</h3></div>
+    <figure><img src="screens/offline.png" alt="אין חיבור"></figure>
+    <div class="txt"><p>בלילה שלפני הראיון המערכת קפאה בדיוק בזמן הנוכחות, וכל ניסיון נגמר ב-"access denied". הגיבוי היה דף הנייר. <span class="ts">11:22 · 11:38 · 11:41</span> היום היא גם נפלטת בלי הודעה שמסבירה למה. <span class="ts">04:19</span> <span class="tag">ת4</span></p>
+      <p>כאן פס צהוב אומר מה קרה ומה לעשות: אפשר להמשיך כרגיל, אין צורך בדף נייר. בראש המסך מופיע כמה רשומות שמורות בעמדה, וכל רשומה כזאת מסומנת "ממתין לסנכרון". כשהחיבור חוזר הן עולות לבד, והודעה אומרת כמה עלו.</p></div></div>
+  <div class="foot">מטלה 3 · רייצ'ל · עמוד 6</div>
+</section>
+
+<!-- page 7 -->
+<section class="page">
+  <div class="grp"><h2>ה. סוף המשמרת</h2><span>נוכחות, בדיקה וסיכום במסך אחד, לפני שמוסרים</span></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 11</span><h3>06:50: שלושה צעדים לסיום</h3></div>
+    <figure><img src="screens/end.png" alt="סוף משמרת"></figure>
+    <div class="txt"><p><b>1. נוכחות</b> בלחיצה אחת, כמו בתחילת המשמרת. <span class="ts">01:56 · 11:22</span> <b>2. בדיקה לפני מסירה:</b> המערכת מוצאת שתי האכלות של יונתן בהפרש של שתי דקות, שנרשמו על ידי שתי מדריכות, ושואלת אם זו כפילות. זה בדיוק מה שקורה כשכותבים על נייר ומקלידים אחר כך. <span class="ts">08:46</span></p>
+      <p><b>3. סיכום</b> לכל תינוק: כמה האכלות וכמה מ"ל, החתלות, האכלה אחרונה, ושדה להערה למשמרת הבוקר. היום חלק מהאחיות מוסרות "off their paper" <span class="ts">12:53 · 13:12</span>, והסיכום כאן נבנה מהתיעוד עצמו, בלי להקליד אותו שוב.</p></div></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 12</span><h3>המשמרת נמסרה</h3></div>
+    <figure><img src="screens/ended.png" alt="המשמרת נמסרה"></figure>
+    <div class="txt"><p>כל כרטיס שהושלם הופך לירוק עם ✓, והסיכום מקבל שעת שליחה. השורה האחרונה אומרת מי רואה אותו עכשיו: האחראית ומשמרת הבוקר.</p>
+      <p>ירוק מופיע בממשק רק במצבים כאלה, כשמשהו נשמר, עלה או נשלח. כך הוא לא מתבלבל עם הירוק של סטטוס הסיכון במערכת שהיא מכירה.</p></div></div>
+  <div class="foot">מטלה 3 · רייצ'ל · עמוד 7</div>
+</section>
+
+<!-- page 8 -->
+<section class="page">
+  <div class="grp"><h2>ו. אותו לוח במשמרת יום</h2><span>ערכה בהירה למשמרות היום, בלחיצה אחת בלוח הפרוטוטייפ</span></div>
+  <div class="shot"><div class="cap"><span class="num">מסך 13</span><h3>ערכה בהירה</h3></div>
+    <figure><img src="screens/day.png" alt="ערכה בהירה"></figure>
+    <div class="txt"><p>ברירת המחדל כהה, כי התרחיש הוא משמרת לילה בחדר שבו תינוקות ישנים. במשמרת יום, כשהחדר מואר, המסך עובר לערכה בהירה עם אותם תפקידי צבע וניגודיות AA. הנימוק המלא בעמוד 10.</p>
+      <p>כל הרכיבים זהים בשתי הערכות, כך שמדריכה שעוברת בין משמרות לא צריכה ללמוד מסך חדש.</p></div></div>
+  <div class="tasks"><h3>המשימות בלוח הפרוטוטייפ</h3>
+    <p class="muted">אלה המשימות שנבקש מהמשתתפות לבצע בשלב ב׳. כל אחת נשענת על רגע מהראיון.</p>
+    <ol>
+      <li>תעדי שנועם אכל 90 מ"ל תמ"ל לפני רבע שעה. <span class="ts">08:31 · 10:29</span></li>
+      <li>נועם עדיין רעב. בקשי עדכון כמות. <span class="ts">09:39</span></li>
+      <li>אמא של מיקה שואלת מתי היא אכלה. הראי לה. <span class="ts">14:09 · 15:21</span></li>
+      <li>המערכת התנתקה. תעדי החתלה ליונתן. <span class="ts">11:38</span></li>
+      <li>סיימי את המשמרת ומסרי אותה. <span class="ts">11:22 · 12:53</span></li>
+    </ol></div>
+  <div class="foot">מטלה 3 · רייצ'ל · עמוד 8</div>
+</section>
+
+<!-- page 9: benchmark -->
+<section class="page">
+  <div class="head"><span class="eyebrow">בנצ'מרק</span><h2>ממשקים דומים ומה לקחנו מכל אחד</h2>
+    <p class="muted">בחרנו ממשקים שפותרים כל אחד חלק אחר מהמשמרת של רייצ'ל: הכלים שהיא עובדת איתם היום, אפליקציות למעקב אחרי תינוקות, לוחות מעקב בבתי חולים, וכלים יומיומיים שכבר פתרו עבודה בלי חיבור, ביטול ושיתוף מסך.</p></div>
+  <table>
+    <thead><tr><th>ממשק</th><th>מה הוא עושה טוב</th><th>איפה הוא נופל (מול הצורך של רייצ'ל)</th><th>מה לקחנו, ואיפה</th></tr></thead>
+    <tbody>
+      <tr><td>המערכת הקלינית הנוכחית</td><td>כל אירוע מתועד במקטע משלו, עם כמות מדויקת, ואפשר להזין את השעה האמיתית. <span class="ts">03:42 · 10:29</span> אחרי הכניסה היא מכירה את הממשק היטב. <span class="ts">15:43</span></td><td>שמונה צעדים דרך תיק האם <span class="ts">03:16</span>, רשימת אמהות חלקית <span class="ts">05:03</span>, סטטוס, משקל ואבחנה גלויים ליד האם <span class="ts">05:25</span>, ונפילה בלי הסבר <span class="ts">04:19 · 11:38</span>.</td><td class="took">את סוגי האירועים, המונחים ואפשרות התיעוד בדיעבד. שינינו את נקודת הכניסה: מהתינוק, לא מהאם. <b>מסכים 1–4</b></td></tr>
+      <tr><td>דף הנייר המשותף</td><td>טבלה אחת לכל התינוקות, כותבים בשנייה ביד אחת, עובד גם כשהמחשב נופל, ואפשר להקריא ממנו לאם. <span class="ts">08:36 · 11:41 · 14:52</span></td><td>הולך לאיבוד או נרטב <span class="ts">11:46</span>, כל שורה נכתבת פעמיים <span class="ts">08:46</span>, ומסירה מהנייר לא נשמרת במערכת <span class="ts">13:12</span>.</td><td class="took">את מבנה הלוח: שורה לתינוק, עמודה לאירוע, ואת היכולת להמשיך כשאין חיבור. <b>מסכים 1, 10</b></td></tr>
+      <tr><td>אפליקציות מעקב תינוקות<br><bdi dir="ltr" style="font-weight:400;color:var(--muted)">Huckleberry, Baby Tracker</bdi></td><td>כפתור לכל סוג אירוע, "לפני כמה זמן אכל" בראש המסך, תיקון שעה אחרי הרישום, ומצב כהה להאכלות לילה.</td><td>בנויות להורה עם תינוק אחד. אין בהן כמה מטפלות במקביל, תוכנית האכלה של דיאטנית או הפרדה בין מידע רגיש למה שמוצג לאם.</td><td class="took">כפתורי תיעוד מהיר, זמן יחסי ("לפני שעה ו-17 דק׳"), כפתורי "מתי", וערכה כהה כברירת מחדל בלילה. <b>מסכים 1–4, 13</b></td></tr>
+      <tr><td>לוחות מעקב אלקטרוניים במחלקות</td><td>מסך גדול שמראה את כל המטופלים בבת אחת. בלוחות שתלויים במקום ציבורי מוצגים רק חדר ופרטים מינימליים.</td><td>הלוח הוא לקריאה בלבד, ומתעדים במערכת אחרת.</td><td class="took">מינימום מידע כברירת מחדל במסך שבחדר משותף, ומידע רגיש רק לפי בקשה, עם סגירה אוטומטית. הוספנו תיעוד מתוך הלוח עצמו. <b>מסכים 1, 7</b></td></tr>
+      <tr><td><bdi>Google Docs</bdi><br><span style="font-weight:400;color:var(--muted)">מצב לא מקוון</span></td><td>אומר בבירור שאין חיבור, ממשיך לשמור מקומית ומסנכרן לבד כשהחיבור חוזר.</td><td>לא מראה כמה שינויים ממתינים ולא מסמן אותם.</td><td class="took">פס שמסביר מה לעשות, מונה רשומות שמורות בעמדה, ותג "ממתין לסנכרון" על כל רשומה. <b>מסך 10</b></td></tr>
+      <tr><td><bdi>Gmail</bdi><br><span style="font-weight:400;color:var(--muted)">ביטול שליחה</span></td><td>פעולה מתבצעת מיד, וחלון קצר מאפשר לבטל אותה, בלי לשאול "האם את בטוחה?" לפני.</td><td>החלון קטן וקצר, וקל לפספס אותו.</td><td class="took">שמירה בלי אישור, עם "ביטול" גדול לשמונה שניות. <b>מסך 3</b></td></tr>
+      <tr><td>WhatsApp</td><td>סימון ✓ ו-✓✓ מראה אם ההודעה הגיעה ואם נקראה. הצוות כבר מתאם שם. <span class="ts">07:31</span></td><td>מחוץ למערכת, ולכן הבקשה לא מחוברת לתינוק או לתוכנית ההאכלה.</td><td class="took">אותו סימון לסטטוס בקשת עדכון כמות, על השורה של התינוק. <b>מסך 6</b></td></tr>
+      <tr><td><bdi dir="ltr">Zoom / Teams</bdi><br><span style="font-weight:400;color:var(--muted)">שיתוף חלון אחד</span></td><td>במקום לשתף את כל המסך, משתפים חלון אחד, ומסגרת צבעונית מראה מה רואים כרגע.</td><td>לא רלוונטי לתיעוד עצמו.</td><td class="took">מצב תצוגה לאם: רק תינוק אחד, עם מסגרת ענבר שמזכירה שהמסך "משותף". <b>מסכים 8, 9</b></td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>המסקנה מהבנצ'מרק:</b> אפליקציות התינוקות פתרו את המהירות, דף הנייר פתר את המבט הכולל ואת העבודה בלי חיבור, ולוחות המחלקה פתרו את הפרטיות. אף אחד מהם לא עושה את שלושתם על המחשב שעומד בתינוקייה. הלוח מחבר אותם, ושומר את המונחים והתהליך שרייצ'ל כבר מכירה מהמערכת הנוכחית.</div>
+  <div class="foot">מטלה 3 · רייצ'ל · עמוד 9</div>
+</section>
+
+<!-- page 10: design decision -->
+<section class="page p10">
+  <div class="head"><span class="eyebrow">החלטה עיצובית</span><h2>צבעוניות וסגנון: מסך רגוע לחדר חשוך, שבו אדום וירוק לא מסמנים אמהות</h2>
+    <p class="muted">רייצ'ל אמרה שלא חסר במערכת AI, אלא התאמה למה שקורה בחדר. <span class="ts">15:53</span> לכן ההחלטה העיצובית נגזרת מהחדר: משמרת לילה, תינוקות ישנים, אם שעשויה לעמוד ליד העמדה, ויד אחת פנויה. מכאן שלושה כללים: ערכה כהה כברירת מחדל, לכל צבע תפקיד אחד, ובלי אדום וירוק ליד שם של תינוק.</p></div>
+  <table class="pal">
+    <thead><tr><th>לילה · יום</th><th>ערך (לילה · יום)</th><th>תפקיד</th><th>איפה במסכים</th><th>ניגודיות (לילה · יום)</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:#0E151C"></span> <span class="sw" style="background:#F2F5F7"></span></td><td>#E6EDF3/#0E151C · #15212B/#F2F5F7</td><td>רקע וטקסט ראשי</td><td>הלוח, המגירה, החלונות</td><td>15.6:1 · 16.4:1</td></tr>
+      <tr><td><span class="sw" style="background:#9DB0C0"></span> <span class="sw" style="background:#52636F"></span></td><td>#9DB0C0 · #52636F</td><td>טקסט משני</td><td>"לפני שעה", שם האם, מי רשם</td><td>7.4:1 · 6.2:1</td></tr>
+      <tr><td><span class="sw" style="background:#1F7488"></span> <span class="sw" style="background:#156C80"></span></td><td>#1F7488 · #156C80</td><td>כל מה שמתעד (כפתור מלא)</td><td>תיעוד מהיר, "שמירה", צעדי הסיום</td><td>טקסט לבן 5.4:1 · 6.0:1</td></tr>
+      <tr><td><span class="sw" style="background:#6CCBDD"></span> <span class="sw" style="background:#0F6577"></span></td><td>#6CCBDD · #0F6577</td><td>נבחר ופוקוס</td><td>שורה פתוחה, כפתור שנבחר, קישורים</td><td>8.8:1 · 6.7:1</td></tr>
+      <tr><td><span class="sw" style="background:#163A2B;box-shadow:inset 0 0 0 2.4mm #163A2B,inset 0 0 0 8mm #6BD6A0"></span> <span class="sw" style="background:#DFF3E9;box-shadow:inset 0 0 0 2.4mm #DFF3E9,inset 0 0 0 8mm #106B45"></span></td><td>#6BD6A0 · #106B45</td><td>רק "נשמר / עלה / נשלח"</td><td>מחובר למערכת, נוכחות ✓, המשמרת נמסרה</td><td>7.0:1 · 5.6:1 על הרקע</td></tr>
+      <tr><td><span class="sw" style="background:#3A3016;box-shadow:inset 0 0 0 2.4mm #3A3016,inset 0 0 0 8mm #F3C766"></span> <span class="sw" style="background:#FFF0CC;box-shadow:inset 0 0 0 2.4mm #FFF0CC,inset 0 0 0 8mm #6E4A00"></span></td><td>#F3C766 · #6E4A00</td><td>שימי לב</td><td>אין חיבור, כפילות אפשרית, בקשה פתוחה</td><td>8.2:1 · 7.0:1 על הרקע</td></tr>
+      <tr><td><span class="sw" style="background:#3E1F1B;box-shadow:inset 0 0 0 2.4mm #3E1F1B,inset 0 0 0 8mm #F49284"></span> <span class="sw" style="background:#FBE4E1;box-shadow:inset 0 0 0 2.4mm #FBE4E1,inset 0 0 0 8mm #A3302A"></span></td><td>#F49284 · #A3302A</td><td>רק מידע קליני רגיש</td><td>עמודות סטטוס, משקל ואבחנה, והפס שמעליהן</td><td>6.6:1 · 5.7:1 על הרקע</td></tr>
+      <tr><td><span class="sw" style="background:#2A2016;box-shadow:inset 0 0 0 2.4mm #2A2016,inset 0 0 0 8mm #F5B97A"></span> <span class="sw" style="background:#FFF1E2;box-shadow:inset 0 0 0 2.4mm #FFF1E2,inset 0 0 0 8mm #8A4B12"></span></td><td>#F5B97A · #8A4B12</td><td>רק מצב תצוגה לאם</td><td>הכפתור, המסגרת והתג, "בחדר עם האם"</td><td>9.2:1 · 6.1:1 על הרקע</td></tr>
+    </tbody>
+  </table>
+  <div class="cols">
+    <div>
+      <h3>למה הצבעים האלה</h3>
+      <ul class="d">
+        <li><b>ערכה כהה כברירת מחדל.</b> המשמרת היא משמרת לילה <span class="ts">01:38</span>, ומסך לבן בחדר שבו תינוקות ישנים מאיר את כל החדר. מסך כהה פולט פחות אור ופחות מסנוור כשעוברים מתינוק למחשב. זו הנחה שנבדוק בשלב ב׳, ולכן הערכה הבהירה זמינה בלחיצה.</li>
+        <li><b>כחול-טורקיז כצבע הפעולה.</b> הוא רגוע, נראה טוב על רקע כהה, ושונה מספיק מאדום ומירוק כדי שלא יתפרש כסטטוס.</li>
+        <li><b>אדום וירוק יצאו מהשורות.</b> במערכת היום אדום/ירוק ליד שם האם מסמן עד כמה היא מסוכנת לתינוק. <span class="ts">05:25</span> כאן ירוק אומר רק "נשמר", ואדום מופיע רק בעמודות הקליניות שנפתחות לפי בקשה. אם מבחוץ לא רואה צבע ליד שם התינוק שלה. <span class="tag">ת5</span></li>
+        <li><b>ענבר שמור למצב תצוגה לאם</b>, כדי שגם רייצ'ל וגם האם יידעו תמיד שהמסך במצב משותף.</li>
+        <li><b>אף צבע לא עומד לבד.</b> לכל סטטוס יש אייקון וטקסט, וכל הצירופים עוברים AA (לפחות 4.5:1), ברוב המקרים בפער גדול.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>טיפוגרפיה וסגנון</h3>
+      <div class="typo">
+        <div class="r"><span style="font:700 14pt var(--fd);color:var(--ink)">Rubik · שם התינוק, שעות</span><span class="ts">22–26px במסך</span></div>
+        <div class="r"><span style="font:400 11pt var(--fb)">Assistant · גוף הטקסט</span><span class="ts">17–19px</span></div>
+        <div class="r"><span style="font:700 13pt var(--fd);color:var(--mom)">מצב תצוגה לאם</span><span class="ts">32–60px</span></div>
+      </div>
+      <ul class="d">
+        <li><b>השעה היא הנתון הראשי.</b> בכל תא השעה מודגשת בספרות ברוחב קבוע, ומתחתיה "לפני שעה ו-17 דק׳", כדי שבמבט מעמידה רואים מי צריך לאכול עכשיו.</li>
+        <li><b>במצב תצוגה לאם הגופן גדול פי שניים</b>, כי האם קוראת מהכיסא או מרחוק, ולא מול המקלדת.</li>
+        <li><b>מטרות לחיצה של 52–66 פיקסלים</b> ומרווח בין הכפתורים, כי ביד השנייה יש תינוק. <span class="ts">08:31</span> הכפתורים גדולים מהמקובל בתוכנה שולחנית, ומתאימים גם למסך מגע.</li>
+        <li><b>מגירה בצד במקום מסך חדש</b>, כך שהלוח נשאר גלוי ולא הולכים לאיבוד. בכל מגירה יש רק כפתור מלא אחד, "שמירה".</li>
+        <li><b>בלי חלונות אישור.</b> שמירה מיידית עם "ביטול", ושאלה רק כשמשהו באמת חשוד, כמו כפילות בסוף המשמרת.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">מטלה 3 · רייצ'ל · עמוד 10 · מבוסס על הראיון מ-14.11.2026, מטלה 1 (תובנות 4–5) ומטלה 2 (Flows 3–4, החלטה 3)</div>
+</section>
+</body>
+</html>
