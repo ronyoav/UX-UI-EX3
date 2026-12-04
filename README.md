@@ -10,4 +10,4 @@
 כל פרוטוטייפ הוא קובץ HTML אחד בלי תלויות, ואפשר גם לפתוח אותו ישירות בדפדפן.
 `design.html` בכל תיקייה הוא המקור של ה-PDF, ו-`screens/` מכילה את המסכים הסטטיים.
 
-שלב ב׳: [הערכה לפי ניילסן (PDF)](nielsen/nielsen-evaluation.pdf).
+שלב ב׳: [הערכה לפי ניילסן (PDF)](nielsen/nielsen-evaluation.pdf). [תוכנית בדיקות משתמשים (PDF)](test-plan/user-test-plan.pdf).

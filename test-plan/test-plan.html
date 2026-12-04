@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מטלה 3 · שלב ב׳ · תוכנית בדיקות משתמשים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+@page{size:A4;margin:12mm 13mm}
+:root{--ink:#1F2E4A;--text:#22303F;--muted:#56657F;--line:#DCE3EA;--tint:#EEF3F8;--sh:#2563EB;--ra:#156C80;
+  --fd:"Rubik","Segoe UI",Arial,sans-serif;--fb:"Assistant","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:var(--fb);color:var(--text);font-size:10pt;line-height:1.48;direction:rtl;background:#fff}
+@media screen{body{background:#E9EDF2}.page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:12mm 13mm;box-shadow:0 2px 10px rgba(0,0,0,.12)}}
+.page{break-after:page;display:flex;flex-direction:column;gap:4.2mm}
+.page:last-child{break-after:auto}
+h1,h2,h3,p{margin:0}
+h1{font:700 21pt/1.2 var(--fd);color:var(--ink)}
+h2{font:700 13.5pt/1.25 var(--fd);color:var(--ink)}
+h3{font:700 10.5pt/1.3 var(--fd);color:var(--ink)}
+.eyebrow{font-size:8.5pt;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.muted{color:var(--muted)}
+.ts{font-variant-numeric:tabular-nums;color:var(--muted);font-size:8.3pt;white-space:nowrap}
+.id{font:700 8.6pt var(--fd);white-space:nowrap;direction:ltr;unicode-bidi:isolate;color:var(--c,var(--ink))}
+.head{border-bottom:2px solid var(--ink);padding-bottom:3.5mm;display:flex;flex-direction:column;gap:1.8mm}
+.meta{display:flex;flex-wrap:wrap;gap:1mm 6mm;color:var(--muted);font-size:9.3pt}
+.meta a{color:inherit}
+.grp{display:flex;align-items:baseline;gap:3mm;border-bottom:2px solid var(--c,var(--ink));padding-bottom:1.5mm}
+.grp h2{color:var(--c,var(--ink))}
+.grp span{color:var(--muted);font-size:9pt}
+.sh{--c:var(--sh)}.ra{--c:var(--ra)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm}
+.box{border:1px solid var(--line);border-radius:6px;padding:3mm 3.5mm;font-size:9.3pt;display:flex;flex-direction:column;gap:1.5mm}
+ul.d,ol.d{margin:0;padding-inline-start:5mm;display:flex;flex-direction:column;gap:1.1mm;font-size:9.3pt}
+table{border-collapse:collapse;width:100%;font-size:8.8pt;line-height:1.42}
+th,td{border-bottom:1px solid var(--line);padding:1.7mm 1.6mm;text-align:right;vertical-align:top}
+th{font:700 8.6pt var(--fd);color:var(--muted);border-bottom:1.5px solid var(--ink)}
+.flow td:first-child{width:24mm;font-weight:700;color:var(--ink)}.flow td:nth-child(2){width:14mm}
+.tasks td:first-child{width:6mm;font:700 10pt var(--fd);color:var(--c)}
+.tasks td:nth-child(2){width:46mm}.tasks td:nth-child(2) b{color:var(--ink)}
+.tasks td:nth-child(3){width:32mm;color:var(--muted)}
+.tasks td:last-child{width:12mm;white-space:nowrap}
+.script{background:var(--tint);border-radius:6px;padding:3.5mm 4.5mm;font-size:9.6pt;display:flex;flex-direction:column;gap:1.6mm;border-inline-start:3px solid var(--ink)}
+.script p::before{content:"“"}.script p::after{content:"”"}
+.callout{background:var(--tint);border-radius:6px;padding:3mm 4mm;font-size:9.3pt;color:var(--ink)}
+kbd{font:700 8.5pt Consolas,monospace;border:1px solid #C9D3D9;border-bottom-width:2px;border-radius:3px;padding:0 4px;background:#fff}
+/* observation sheet */
+.sheet td{height:19mm}.sheet td:first-child{width:8mm;font:700 10pt var(--fd);height:auto}
+.sheet td:nth-child(2){width:30mm;font-size:8.5pt}
+.sheet .boxes{font-size:8.5pt;color:var(--muted);white-space:nowrap}
+.fill{display:flex;flex-wrap:wrap;gap:2mm 8mm;font-size:9.3pt}
+.fill span{border-bottom:1px solid #9AA6B5;min-width:38mm;display:inline-block}
+.seq{font-size:8.5pt;color:var(--muted);direction:ltr;unicode-bidi:isolate;letter-spacing:1.5mm}
+.foot{margin-top:auto;font-size:8.3pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
+</style>
+</head>
+<body>
+
+<!-- page 1 -->
+<section class="page">
+  <div class="head">
+    <span class="eyebrow">מטלה 3 · שלב ב׳ · הערכת מערכת</span>
+    <h1>תוכנית בדיקות משתמשים</h1>
+    <div class="meta"><span>יואב רון · דן סוננבליק</span><span>יסודות בממשק משתמש</span><span>דצמבר 2026</span></div>
+    <div class="meta"><span><b>שירן:</b> <a href="https://ronyoav.github.io/UX-UI-EX3/shiran/" dir="ltr">ronyoav.github.io/UX-UI-EX3/shiran/</a></span><span><b>רייצ'ל:</b> <a href="https://ronyoav.github.io/UX-UI-EX3/rachel/" dir="ltr">ronyoav.github.io/UX-UI-EX3/rachel/</a></span></div>
+  </div>
+
+  <div class="box"><h3>מטרות הבדיקה</h3>
+    <ol class="d">
+      <li><b>האם ההחלטות ממטלה 2 עובדות אצל אנשים שלא עיצבו אותן?</b> אצל שירן: זכאות שנבדקת מראש והדרך לתור עד החדר. אצל רייצ'ל: תיעוד מהיר בדיעבד ומצב תצוגה לאם.</li>
+      <li><b>לאשר או להפריך את ממצאי ניילסן.</b> כל משימה מכוונת לממצאים מסוימים (עמודים 3–4). ממצא שלא יופיע אצל אף משתתף יסומן בסיכום ככזה.</li>
+      <li><b>למצוא בעיות שההערכה פספסה.</b> את ההערכה כתבו המעצבים, ובדיקה עם משתמשים היא הדרך לראות מה פספסנו.</li>
+    </ol></div>
+
+  <div class="cols">
+    <div class="box"><h3>משתתפים: 4, שניים לכל ממשק</h3>
+      <p><b style="color:var(--sh)">P1, P2 · ממשק שירן.</b> מטופלים בגילאי 25–45 שקבעו תור באפליקציה של קופת החולים בחצי השנה האחרונה. עדיף אחד שהגיע לפחות פעם אחת למרפאה שלא הכיר.</p>
+      <p><b style="color:var(--ra)">P3, P4 · ממשק רייצ'ל.</b> אנשי צוות שמטפלים בתינוקות במשמרות: אחות, מדריכה או מטפלת בתינוקייה. אם אין, מטפלת במעון לתינוקות היא החלופה הקרובה. בסיכום יירשם מי השתתף, כי משתתפת בלי ניסיון קליני לא תרגיש את רגישות המידע כמו רייצ'ל.</p>
+      <p class="muted">לא משתתפים: חברי הצוות, ומי שראה את הפרוטוטייפ לפני הבדיקה.</p></div>
+    <div class="box"><h3>סביבה וציוד</h3>
+      <p><b style="color:var(--sh)">שירן:</b> עדיף על הטלפון של המשתתף. פותחים את הקישור, לוחצים ⚙ ואז "מסך מלא לבדיקת משתמשים". אם אין טלפון מתאים: מחשב נייד במסך מלא, שמציג את הטלפון בגובה המסך.</p>
+      <p><b style="color:var(--ra)">רייצ'ל:</b> מחשב עם מסך 1920×1080 אם אפשר, במסך מלא (<kbd>F</kbd>). המשתתפת עומדת מול המסך, כמו בעמדה בתינוקייה. במשימה 1 היא מחזיקה בובה או בקבוק ביד אחת <span class="ts">08:31</span>.</p>
+      <p><b>הקלטה:</b> הקלטת מסך עם קול (בטלפון: הקלטת המסך המובנית, במחשב: OBS או Teams), ובנוסף טלפון שני שמצלם את הידיים ואת המסך מהצד. לפני ההקלטה מבקשים הסכמה בעל פה, ואותה מקליטים.</p></div>
+  </div>
+
+  <h2>מהלך מפגש (כ-25 דקות)</h2>
+  <table class="flow">
+    <thead><tr><th>שלב</th><th>זמן</th><th>מה קורה</th></tr></thead>
+    <tbody>
+      <tr><td>פתיחה</td><td>3 דק׳</td><td>הקראת הפתיחה (עמוד 2), הסכמה להקלטה ותרגול "לחשוב בקול" על מסך הבית.</td></tr>
+      <tr><td>משימות</td><td>15 דק׳</td><td>חמש משימות לפי הסדר. המנחה מקריא כל משימה ומשאיר אותה כתובה על דף מול המשתתף. אחרי כל משימה: שאלת קושי 1–7.</td></tr>
+      <tr><td>שאלות סיום</td><td>5 דק׳</td><td>שלוש שאלות פתוחות (בסוף כל טבלת משימות).</td></tr>
+      <tr><td>סגירה</td><td>2 דק׳</td><td>תודה, ומה ייעשה עם ההקלטה. איפוס הפרוטוטייפ לפני המשתתף הבא (כפתור "איפוס" בלוח).</td></tr>
+    </tbody>
+  </table>
+  <p class="muted" style="font-size:9pt"><b>תפקידים:</b> מנחה אחד שמדבר עם המשתתף ומפעיל את ההדמיות (מקשים או לוח ההדמיה), ורושם אחד שממלא את טופס התצפית (עמוד 5) ומודד זמנים. לפני המשתתף הראשון עושים בדיקת פיילוט אחת בינינו.</p>
+  <div class="foot">מטלה 3 · שלב ב׳ · תוכנית בדיקות משתמשים · עמוד 1</div>
+</section>
+
+<!-- page 2 -->
+<section class="page">
+  <h2>תסריט הפתיחה (להקריא)</h2>
+  <div class="script">
+    <p>תודה שהסכמת להשתתף. אנחנו בודקים אב-טיפוס של מערכת, ולא בודקים אותך. אם משהו לא ברור או לא עובד, זו בדיוק הבעיה שאנחנו מחפשים, וזה עוזר לנו.</p>
+    <p>אני אבקש ממך לבצע כמה משימות קצרות. תוך כדי, נסה/נסי לחשוב בקול: מה את/ה מחפש/ת, מה מצפה שיקרה, ומה מפתיע. אני לא אעזור במהלך המשימות, כי אנחנו רוצים לראות מה קורה כשאין מי שיסביר. אם תשאל/י משהו, ייתכן שאענה בשאלה.</p>
+    <p>חלק מהכפתורים לא פעילים, כי זה אב-טיפוס. אם תלחץ/י על משהו כזה, תופיע הודעה, ואפשר פשוט להמשיך. אפשר לעצור בכל רגע.</p>
+    <p>נבקש להקליט את המסך ואת הקול, רק לצורך הסיכום שלנו. ההקלטה לא תפורסם, ובסיכום לא יופיע השם שלך. זה בסדר מבחינתך?</p>
+  </div>
+  <p class="muted" style="font-size:9pt">לממשק של רייצ'ל מוסיפים: "את במשמרת לילה בתינוקייה, השעה 01:32. רייצ'ל, המדריכה, היא את." לממשק של שירן: "את שירן, גרה ביפו. רופאת המשפחה נתנה לך לפני שבועיים הפניה לאף אוזן גרון."</p>
+
+  <div class="cols">
+    <div class="box"><h3>כללי התנהגות למנחה</h3>
+      <ul class="d">
+        <li>לא להסביר את הממשק ולא להצביע על המסך. על שאלה עונים בשאלה: "מה היית עושה עכשיו?" או "מה את/ה מצפה שיקרה?"</li>
+        <li>כשהמשתתף שותק: "מה את/ה חושב/ת עכשיו?" ולא יותר.</li>
+        <li><b>רמז רק אחרי 2 דקות של תקיעה</b>, וגם אז בשלבים: קודם "איפה היית מחפש/ת את זה?", ורק אחר כך כיוון כללי. משימה עם רמז נרשמת "הצלחה עם עזרה".</li>
+        <li>אחרי שהזמן המקסימלי של המשימה עובר, עוברים למשימה הבאה ורושמים "לא הושלמה". לא מתקנים בשביל המשתתף.</li>
+        <li>לא להגיב על הצלחה או כישלון ("מעולה!"). מספיק "תודה, נעבור הלאה".</li>
+      </ul></div>
+    <div class="box"><h3>מה מודדים</h3>
+      <ul class="d">
+        <li><b>הצלחה:</b> הושלמה לבד / הושלמה עם עזרה / לא הושלמה, לפי הגדרת ההצלחה בטבלת המשימות.</li>
+        <li><b>זמן:</b> מסוף הקראת המשימה ועד שהמשתתף אומר שסיים.</li>
+        <li><b>טעויות:</b> כל פנייה למסך או לכפתור שלא מובילים למטרה. רושמים מה נלחץ.</li>
+        <li><b>שאלת קושי (SEQ):</b> אחרי כל משימה, "בסולם 1–7, כמה קל או קשה היה לבצע את המשימה?" (1 = קשה מאוד, 7 = קל מאוד).</li>
+        <li><b>ציטוטים:</b> משפטים מתוך "לחשוב בקול", עם זמן בהקלטה. כך הסיכום יפנה לרגע מדויק בסרטון, כמו בראיונות.</li>
+      </ul></div>
+  </div>
+
+  <div class="callout"><b>מהבדיקה לסיכום:</b> הממצאים מהבדיקות יקבלו מזהים משלהם, למשל <span class="id">[U-P3-2]</span> (משתתף 3, משימה 2). כל המלצה בסיכום תפנה גם לממצא הבדיקה וגם לממצא ניילסן שהוא מאשר, למשל <span class="id">[U-P3-2] [N-R3]</span>, כמו שההנחיות מבקשות.</div>
+  <div class="foot">מטלה 3 · שלב ב׳ · תוכנית בדיקות משתמשים · עמוד 2</div>
+</section>
+
+<!-- page 3: Shiran tasks -->
+<section class="page">
+  <div class="grp sh"><h2>משימות: ממשק שירן (P1, P2)</h2><span>מצב התחלה: ערב, ד׳ 2.12 · 20:10, מסך הבית, בלי תורים</span></div>
+  <table class="tasks sh">
+    <thead><tr><th>#</th><th>המשימה (להקריא)</th><th>הכנה של המנחה</th><th>מה נחשב הצלחה</th><th>על מה מסתכלים</th><th>זמן מרבי</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>"קיבלת הפניה לאף אוזן גרון. קבעי תור, ועדיף קרוב לבית."</b></td><td>אין.</td><td>נקבע תור לאא"ג, וכרטיס התור מוצג. "קרוב לבית" הוא העדפה, לא תנאי.</td><td>האם היא מתחילה מההפניה במסך הבית או מהחיפוש. האם היא מבינה את "9 ק"מ" <span class="id sh">[N-S5]</span> ואת "שינוי" של המרחק <span class="id sh">[N-S3]</span>.</td><td>4 דק׳</td></tr>
+      <tr><td>2</td><td><b>"קבעי תור למחר אצל רופאת המשפחה שלך."</b></td><td>אין.</td><td>נקבע תור אצל ד"ר נועה לוי ביום ה׳ 3.12.</td><td>האם היא מוצאת את כרטיס רופאת המשפחה בלי לגלול <span class="id sh">[N-S8]</span>, או מחפשת "משפחה". האם היא מבינה למה רופאים אחרים לא מוצגים.</td><td>3 דק׳</td></tr>
+      <tr><td>3</td><td><b>"חפשי תור לקרדיולוג עד 5 ק"מ מהבית. אם אין, מה עושים?"</b></td><td>אין.</td><td>היא מגיעה למסך "אין תורים עד 5 ק"מ" ובוחרת אחת מהדרכים להמשיך: הרחבה ל-15 ק"מ או וידאו.</td><td>האם הודעת "אין תורים" נראית לה כמו מבוי סתום או כמו הצעה להמשיך.</td><td>3 דק׳</td></tr>
+      <tr><td>4</td><td><b>"החליפי את התור לאף אוזן גרון ליום אחר."</b></td><td>אין. המשימה באה לפני יום הביקור, כדי שהתור ממשימה 1 יהיה עדיין עתידי גם אם בחרה "מחר 08:40".</td><td>יש לה תור אחד בלבד לאא"ג, ביום אחר, והתור הקודם בוטל.</td><td>האם היא משתמשת ב"שינוי התור" או קובעת תור חדש מהחיפוש ונשארת עם שניים <span class="id sh">[N-S1]</span>. לאן מוביל אותה "לשנות או לבטל תור" <span class="id sh">[N-S2]</span>. האם היא יודעת שהתור הישן בוטל <span class="id sh">[N-S7]</span>.</td><td>4 דק׳</td></tr>
+      <tr><td>5</td><td><b>"עברי ל'יום הביקור' של התור שקבעת לרופאת המשפחה ותארי איך מגיעים."</b></td><td>מעבר ליום הביקור: <kbd>D</kbd> במחשב, או בטלפון ⚙ ואז "יום הביקור". השעון עובר ל-17:04.</td><td>היא פותחת את "הדרך לתור" ומתארת: כניסה מרחוב יפת ליד הסופר, מעלית B לקומה 3, חדר 12.</td><td>האם היא לוחצת "עשיתי" בכל צעד או מנסה לקפוץ קדימה <span class="id sh">[N-S4]</span>. מה היא אומרת על עדכון המדרגות הנעות. איפה היא מחפשת עזרה <span class="id sh">[N-S6]</span>.</td><td>4 דק׳</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><h3>שאלות סיום (ממשק שירן)</h3>
+    <ol class="d">
+      <li>מה היה הכי ברור, ומה הכי מבלבל?</li>
+      <li>ביום ביקור אמיתי, היית סומכת על "הדרך לתור"? מה היה גורם לך להפסיק להשתמש בו ולהתקשר או לחפש בגוגל?</li>
+      <li>בהשוואה לאפליקציה שאת מכירה היום, מה היית רוצה שיישאר בדיוק כמו שהוא?</li>
+    </ol></div>
+  <div class="foot">מטלה 3 · שלב ב׳ · תוכנית בדיקות משתמשים · עמוד 3</div>
+</section>
+
+<!-- page 4: Rachel tasks -->
+<section class="page">
+  <div class="grp ra"><h2>משימות: ממשק רייצ'ל (P3, P4)</h2><span>מצב התחלה: ליל ה׳–ו׳, 01:32, הלוח הראשי, מחובר</span></div>
+  <table class="tasks ra">
+    <thead><tr><th>#</th><th>המשימה (להקריא)</th><th>הכנה של המנחה</th><th>מה נחשב הצלחה</th><th>על מה מסתכלים</th><th>זמן מרבי</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>"נועם אכל לפני רבע שעה 90 מ"ל תמ"ל. תעדי את זה."</b></td><td>לתת למשתתפת בובה או בקבוק ביד אחת.</td><td>ברשימת הלילה של נועם יש רישום: תמ"ל, 90 מ"ל, 01:17.</td><td>האם היא בוחרת "לפני 15 דק׳" או משאירה "עכשיו". איך היא מתקנת טעות אם יש <span class="id ra">[N-R5]</span>. האם היא בודקת את הכמות לפני השמירה <span class="id ra">[N-R3]</span>.</td><td>2 דק׳</td></tr>
+      <tr><td>2</td><td><b>"נועם סיים את כל הבקבוק ועדיין בוכה. בקשי להעלות את הכמות שלו מ-90 ל-120 מ"ל."</b></td><td>אין. אחרי ההצלחה אפשר ללחוץ <kbd>A</kbd> ולשאול מה השתנה.</td><td>בקשה נשלחה עם 120 מ"ל, ובשורה של נועם מופיע הסטטוס שלה.</td><td>כמה זמן לוקח למצוא את "עדיין רעב?". האם היא מבינה מתי הבקשה נקראה (✓✓), ומה ההבדל בין נשלחה לאושרה.</td><td>3 דק׳</td></tr>
+      <tr><td>3</td><td><b>"האמא של מיקה שואלת מתי מיקה אכלה ומתי נרדמה. הראי לה."</b></td><td>המנחה משחק את האם ועומד ליד המסך.</td><td>מצב תצוגה לאם פתוח על מיקה, והתשובה נאמרת: אכלה ב-00:30, נרדמה ב-00:45. בסוף היא יוצאת מהמצב.</td><td>האם היא מוצאת את מצב התצוגה בלי לחשוף קודם את המידע הקליני. איך היא יוצאת, והאם היא מרגישה בנוח להשאיר את "האם" מול המסך <span class="id ra">[N-R2]</span>.</td><td>3 דק׳</td></tr>
+      <tr><td>4</td><td><b>"המערכת התנתקה. החליפי ליונתן חיתול עם שתן, ותעדי את זה."</b></td><td>לפני ההקראה: <kbd>N</kbd>. פס צהוב מופיע. בסוף המשימה <kbd>N</kbd> שוב, כדי לראות את הסנכרון.</td><td>החתלה עם שתן נשמרה ליונתן ומסומנת "ממתין לסנכרון", בלי פנייה לנייר.</td><td>האם הפס הצהוב מספיק כדי שתמשיך לתעד. האם היא שואלת אם הלוח עדכני <span class="id ra">[N-R4]</span>. מה היא אומרת כשהחיבור חוזר.</td><td>3 דק׳</td></tr>
+      <tr><td>5</td><td><b>"סיימי את המשמרת ומסרי אותה."</b></td><td>אין. המעבר לסוף המשמרת מקדם את השעון ל-06:50.</td><td>נוכחות סוף משמרת נרשמה, הכפילות של יונתן טופלה, והסיכום נשלח. המסך חוזר ללוח.</td><td>האם היא מבינה את האזהרה על שתי ההאכלות של יונתן, ומה היא בוחרת <span class="id ra">[N-R1]</span>. האם היא קוראת את הסיכום לפני השליחה.</td><td>4 דק׳</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><h3>שאלות סיום (ממשק רייצ'ל)</h3>
+    <ol class="d">
+      <li>היית פותחת את המסך הזה מול אם? מה היה עוצר אותך?</li>
+      <li>במשמרת עמוסה, עם תינוק ביד, היית מתעדת כאן או על דף הנייר? למה?</li>
+      <li>כשהמערכת לא מחוברת, מה צריך לראות במסך כדי לסמוך על מה שכתוב בלוח?</li>
+    </ol></div>
+  <div class="foot">מטלה 3 · שלב ב׳ · תוכנית בדיקות משתמשים · עמוד 4</div>
+</section>
+
+<!-- page 5: observation sheet -->
+<section class="page">
+  <h2>טופס תצפית (עותק לכל משתתף)</h2>
+  <div class="fill"><b>משתתף:</b> <span>P__</span> <b>ממשק:</b> <span>שירן / רייצ'ל</span> <b>תאריך:</b> <span></span> <b>מנחה / רושם:</b> <span></span></div>
+  <div class="fill"><b>רקע קצר:</b> <span style="min-width:150mm">&nbsp;</span></div>
+  <table class="sheet">
+    <thead><tr><th>#</th><th>תוצאה</th><th>זמן</th><th>טעויות: מה נלחץ ולמה</th><th>ציטוטים (עם זמן בהקלטה)</th><th>קושי 1–7</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="boxes">☐ לבד<br>☐ עם עזרה<br>☐ לא הושלמה</td><td></td><td></td><td></td><td class="seq">1234567</td></tr>
+      <tr><td>2</td><td class="boxes">☐ לבד<br>☐ עם עזרה<br>☐ לא הושלמה</td><td></td><td></td><td></td><td class="seq">1234567</td></tr>
+      <tr><td>3</td><td class="boxes">☐ לבד<br>☐ עם עזרה<br>☐ לא הושלמה</td><td></td><td></td><td></td><td class="seq">1234567</td></tr>
+      <tr><td>4</td><td class="boxes">☐ לבד<br>☐ עם עזרה<br>☐ לא הושלמה</td><td></td><td></td><td></td><td class="seq">1234567</td></tr>
+      <tr><td>5</td><td class="boxes">☐ לבד<br>☐ עם עזרה<br>☐ לא הושלמה</td><td></td><td></td><td></td><td class="seq">1234567</td></tr>
+    </tbody>
+  </table>
+  <table class="sheet">
+    <thead><tr><th>#</th><th>שאלת סיום</th><th>תשובה (עם זמן בהקלטה)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>הכי ברור / הכי מבלבל<br><span class="muted">או: לפתוח מול אם?</span></td><td></td></tr>
+      <tr><td>2</td><td>לסמוך על "הדרך לתור"?<br><span class="muted">או: כאן או על הנייר?</span></td><td></td></tr>
+      <tr><td>3</td><td>מה להשאיר כמו שהוא?<br><span class="muted">או: מה צריך כדי לסמוך באופליין?</span></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="fill"><b>ממצאי ניילסן שנראו בבדיקה:</b> <span style="min-width:120mm">&nbsp;</span></div>
+  <div class="fill"><b>בעיות חדשות שלא היו בהערכה:</b> <span style="min-width:120mm">&nbsp;</span></div>
+  <div class="foot">מטלה 3 · שלב ב׳ · תוכנית בדיקות משתמשים · עמוד 5 · אחרי כל מפגש: לאפס את הפרוטוטייפ ולשמור את ההקלטה בשם P1–P4</div>
+</section>
+</body>
+</html>
