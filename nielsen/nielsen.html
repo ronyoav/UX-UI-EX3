@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מטלה 3 · שלב ב׳ · הערכה לפי ההיוריסטיקות של ניילסן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+@page{size:A4;margin:12mm 13mm}
+:root{--ink:#1F2E4A;--text:#22303F;--muted:#56657F;--line:#DCE3EA;--tint:#EEF3F8;--s1:#E8EDF3;--s2:#FFF1D6;--s3:#FBE4E1;--s1t:#3D4B60;--s2t:#704400;--s3t:#A3302A;
+  --sh:#2563EB;--ra:#156C80;--fd:"Rubik","Segoe UI",Arial,sans-serif;--fb:"Assistant","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:var(--fb);color:var(--text);font-size:10pt;line-height:1.48;direction:rtl;background:#fff}
+@media screen{body{background:#E9EDF2}.page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:12mm 13mm;box-shadow:0 2px 10px rgba(0,0,0,.12)}}
+.page{break-after:page;display:flex;flex-direction:column;gap:4.5mm}
+.page:last-child{break-after:auto}
+h1,h2,h3,p{margin:0}
+h1{font:700 21pt/1.2 var(--fd);color:var(--ink)}
+h2{font:700 14pt/1.25 var(--fd);color:var(--ink)}
+h3{font:700 10.5pt/1.3 var(--fd);color:var(--ink)}
+.eyebrow{font-size:8.5pt;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.muted{color:var(--muted)}
+.ts{font-variant-numeric:tabular-nums;color:var(--muted);font-size:8.3pt;white-space:nowrap}
+.head{border-bottom:2px solid var(--ink);padding-bottom:3.5mm;display:flex;flex-direction:column;gap:1.8mm}
+.meta{display:flex;flex-wrap:wrap;gap:1mm 6mm;color:var(--muted);font-size:9.3pt}
+.meta a{color:inherit}
+.grp{display:flex;align-items:baseline;gap:3mm;border-bottom:2px solid var(--c,var(--ink));padding-bottom:1.5mm}
+.grp h2{color:var(--c,var(--ink))}
+.grp span{color:var(--muted);font-size:9pt}
+.sh{--c:var(--sh)}.ra{--c:var(--ra)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.box{border:1px solid var(--line);border-radius:6px;padding:3mm 3.5mm;font-size:9.3pt;display:flex;flex-direction:column;gap:1.5mm}
+ul.d,ol.d{margin:0;padding-inline-start:5mm;display:flex;flex-direction:column;gap:1.2mm;font-size:9.3pt}
+table{border-collapse:collapse;width:100%;font-size:8.7pt;line-height:1.42}
+th,td{border-bottom:1px solid var(--line);padding:1.7mm 1.6mm;text-align:right;vertical-align:top}
+th{font:700 8.6pt var(--fd);color:var(--muted);border-bottom:1.5px solid var(--ink)}
+.id{font:700 9pt var(--fd);color:var(--c,var(--ink));white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.h{font-weight:700;color:var(--ink);font-size:8.4pt}
+.sev{display:inline-block;font:700 8.3pt var(--fd);border-radius:3px;padding:0 5px;white-space:nowrap}
+.sev.s1{background:var(--s1);color:var(--s1t)}.sev.s2{background:var(--s2);color:var(--s2t)}.sev.s3{background:var(--s3);color:var(--s3t)}
+td.rec{background:#F5F8FB}
+.find td:nth-child(1){width:12mm}.find td:nth-child(2){width:22mm}.find td:nth-child(4){width:14mm}.find td:nth-child(5){width:13mm}
+.scale td:first-child{width:22mm}
+.mx td:first-child{width:30mm;font-weight:700;color:var(--ink)}
+.mx td{font-size:8.5pt}
+.callout{background:var(--tint);border-radius:6px;padding:3mm 4mm;font-size:9.3pt;color:var(--ink)}
+.foot{margin-top:auto;font-size:8.3pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
+</style>
+</head>
+<body>
+
+<!-- page 1 -->
+<section class="page">
+  <div class="head">
+    <span class="eyebrow">מטלה 3 · שלב ב׳ · הערכת מערכת</span>
+    <h1>הערכה לפי ההיוריסטיקות של ניילסן</h1>
+    <div class="meta"><span>יואב רון · דן סוננבליק</span><span>יסודות בממשק משתמש</span><span>דצמבר 2026</span></div>
+    <div class="meta"><span><b>שירן:</b> <a href="https://ronyoav.github.io/UX-UI-EX3/shiran/" dir="ltr">ronyoav.github.io/UX-UI-EX3/shiran/</a></span><span><b>רייצ'ל:</b> <a href="https://ronyoav.github.io/UX-UI-EX3/rachel/" dir="ltr">ronyoav.github.io/UX-UI-EX3/rachel/</a></span></div>
+  </div>
+
+  <div class="cols">
+    <div class="box"><h3>איך הערכנו</h3>
+      <p>עברנו על כל מסך ועל כל זרימה בשני הפרוטוטייפים מול עשר ההיוריסטיקות. בדקנו גם מקרים שהמסכים הסטטיים לא מראים: שני תורים באותו זמן, כמות שגויה, טעות בשעה, ניתוק באמצע עבודה. כל ממצא קיבל מזהה, חומרה, מקום (מספר המסך במסמך של שלב א׳) והמלצה.</p>
+      <p>המזהים <span class="id sh">[N-S1]</span> שייכים לשירן, ו-<span class="id ra">[N-R1]</span> לרייצ'ל. בסיכום בדיקות המשתמשים, כל המלצה תפנה למזהים האלה.</p>
+      <p class="muted">מגבלה: את ההערכה כתבו מי שעיצבו את המסכים, ולכן היא עלולה להחמיץ בעיות שכבר התרגלנו אליהן. בדיקות המשתמשים נועדו לאזן את זה.</p></div>
+    <div class="box"><h3>סולם החומרה (ניילסן)</h3>
+      <table class="scale"><tbody>
+        <tr><td><span class="sev s3">3 · חמורה</span></td><td>עלולה לגרום לטעות שקשה לתקן, לפגיעה בפרטיות או לוויתור על המשימה. לתקן לפני השקה.</td></tr>
+        <tr><td><span class="sev s2">2 · בינונית</span></td><td>מאטה או מבלבלת, אבל יש דרך לצאת ממנה. לתקן בעדיפות גבוהה.</td></tr>
+        <tr><td><span class="sev s1">1 · קוסמטית</span></td><td>מפריעה מעט. לתקן אם יש זמן.</td></tr>
+      </tbody></table>
+      <p class="muted">לא מצאנו בעיה בדרגה 4 (קטסטרופה) באף אחד מהממשקים.</p></div>
+  </div>
+
+  <h2>תמונת מצב</h2>
+  <table>
+    <thead><tr><th>ממשק</th><th>ממצאים</th><th><span class="sev s3">3</span></th><th><span class="sev s2">2</span></th><th><span class="sev s1">1</span></th><th>לתקן קודם</th></tr></thead>
+    <tbody>
+      <tr><td><b style="color:var(--sh)">שירן</b> · אפליקציה בנייד</td><td>8</td><td>1</td><td>5</td><td>2</td><td>תור כפול בלי אזהרה <span class="id sh">[N-S1]</span> · "הדרך לתור" לא מאפשרת לדלג קדימה <span class="id sh">[N-S4]</span> · אין עזרה כשהיא הולכת לאיבוד <span class="id sh">[N-S6]</span></td></tr>
+      <tr><td><b style="color:var(--ra)">רייצ'ל</b> · עמדת התינוקייה</td><td>11</td><td>2</td><td>6</td><td>3</td><td>האכלה כפולה מתגלה רק בסוף המשמרת <span class="id ra">[N-R1]</span> · האם יכולה לצאת ממצב התצוגה ללוח המלא <span class="id ra">[N-R2]</span> · כמות שגויה נשמרת בלי אזהרה <span class="id ra">[N-R3]</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout"><b>המסקנה המרכזית:</b> שני הממשקים חזקים בנראות המצב ובהתאמה לעולם של המשתמשות. בשניהם ההחלטות ממטלה 2 עובדות: זכאות שנבדקת מראש אצל שירן, ותיעוד מהיר ופרטיות אצל רייצ'ל. החולשה המשותפת היא <b>מניעת שגיאות (H5)</b>. המערכות בודקות את מה שתכננו שיבדקו, אבל לא את הטעויות שמשתמשת עייפה או לחוצה עושה בפועל: תור שנקבע פעמיים, האכלה שנרשמה פעמיים, אפס מיותר בכמות.</div>
+
+  <h2>מה נחפש בבדיקות המשתמשים</h2>
+  <table>
+    <thead><tr><th>משימה בבדיקה</th><th>ממצאים שהיא עשויה לאשר או להפריך</th></tr></thead>
+    <tbody>
+      <tr><td>שירן 5 · החליפי את התור לאא"ג ליום אחר</td><td>האם היא משתמשת ב"שינוי התור" או קובעת תור חדש מהחיפוש <span class="id sh">[N-S1]</span>, ולאן מוביל אותה "לשנות או לבטל תור" <span class="id sh">[N-S2]</span></td></tr>
+      <tr><td>שירן 3 · יום הביקור, איך מגיעים</td><td>האם היא לוחצת "עשיתי" בכל צעד <span class="id sh">[N-S4]</span>, ומה היא עושה כשמשהו לא מתאים למה שהיא רואה <span class="id sh">[N-S6]</span></td></tr>
+      <tr><td>רייצ'ל 1 · תיעוד האכלה</td><td>האם היא שמה לב לכמות ולשעה לפני השמירה <span class="id ra">[N-R3]</span>, ואיך היא מתקנת טעות <span class="id ra">[N-R5]</span></td></tr>
+      <tr><td>רייצ'ל 3 · הצגה לאם</td><td>איך היא יוצאת ממצב התצוגה, והאם היא מרגישה בנוח להשאיר את האם מול המסך <span class="id ra">[N-R2]</span></td></tr>
+      <tr><td>רייצ'ל 4 · אין חיבור</td><td>האם הפס הצהוב מספיק כדי שתמשיך לתעד בלי נייר, והאם היא סומכת על מה שמוצג בלוח <span class="id ra">[N-R4]</span></td></tr>
+    </tbody>
+  </table>
+  <div class="foot">מטלה 3 · שלב ב׳ · הערכה לפי ניילסן · עמוד 1</div>
+</section>
+
+<!-- page 2: Shiran findings -->
+<section class="page">
+  <div class="grp sh"><h2>שירן: ממצאים והמלצות</h2><span>אפליקציה בנייד · מספרי המסכים לפי ה-PDF של שלב א׳</span></div>
+  <table class="find sh">
+    <thead><tr><th>מזהה</th><th>היוריסטיקה</th><th>הבעיה</th><th>איפה</th><th>חומרה</th><th>המלצה</th></tr></thead>
+    <tbody>
+      <tr><td class="id">[N-S1]</td><td class="h">H5 · מניעת שגיאות</td><td>אין בדיקה של תורים קיימים לפני האישור. אם יש לה כבר תור לאא"ג והיא מחפשת אא"ג שוב, אפשר לקבוע תור שני על אותה הפניה. אפשר גם לקבוע שני תורים באותה שעה אצל רופאים שונים. זה המסלול הצפוי במשימת ההחלפה, אם היא לא מוצאת את "שינוי התור".</td><td>מסכים 3, 8</td><td><span class="sev s3">3</span></td><td class="rec">באישור התור להציג: "כבר יש לך תור לאא"ג ביום ב׳ 7.12 ב-16:00. להחליף אותו בתור הזה?" עם כפתור שמפעיל את זרימת ההחלפה הקיימת. על תור חופף: אזהרה עם שני התורים זה לצד זה.</td></tr>
+      <tr><td class="id">[N-S2]</td><td class="h">H3 · שליטה וחופש</td><td>הקיצור "לשנות או לבטל תור" פותח ישר את התור הקרוב ביותר, בלי לומר את זה. כשיש שני תורים (רופאת משפחה מחר, אא"ג ביום ב׳) והיא רוצה לשנות את השני, היא מגיעה לכרטיס הלא נכון וצריכה לחזור ולחפש ברשימה.</td><td>מסך 1</td><td><span class="sev s2">2</span></td><td class="rec">כשיש יותר מתור אחד, הקיצור פותח גיליון קצר: "איזה תור לשנות?" עם התורים העתידיים. כשיש רק תור אחד, להשאיר את המעבר הישיר.</td></tr>
+      <tr><td class="id">[N-S3]</td><td class="h">H4 · עקביות</td><td>יש שתי הגדרות מרחק נפרדות. ה"שינוי" בכרטיס ההפניה משנה רק את ההצעות במסך הבית, ובחיפוש יש צ'יפים משלו שמתחילים שוב מ-15 ק"מ. אחרי שהרחיבה ל-30 ק"מ בבית, החיפוש מציג פחות ממה שציפתה. גם הקישור "שינוי" עצמו קטן ונלחץ בקושי.</td><td>מסכים 1, 2, 8</td><td><span class="sev s2">2</span></td><td class="rec">הגדרת מרחק אחת שנשמרת בין המסכים, ומוצגת בשני המקומות באותו רכיב (צ'יפים). להגדיל את "שינוי" לכפתור עם יעד לחיצה של 44 נקודות לפחות.</td></tr>
+      <tr><td class="id">[N-S4]</td><td class="h">H3 · שליטה וחופש<br>H1 · נראות מצב</td><td>במסך "הדרך לתור" רק הצעד הנוכחי לחיץ, והמעבר קדימה הוא דרך "עשיתי, לצעד הבא". אם היא כבר בתוך הבניין ולא לחצה, המסך עדיין מציג "נכנסים מרחוב יפת" ואין דרך לקפוץ לצעד "מעלית B". לצעדים שעשתה אפשר לחזור, אבל לצעדים שלפניה אי אפשר להגיע.</td><td>מסכים 14, 15</td><td><span class="sev s2">2</span></td><td class="rec">כל צעד ברשימה לחיץ, גם צעדים עתידיים. לחיצה מסמנת את הצעדים שלפניו כבוצעו. בגרסה מלאה: לקדם את הצעד לפי מיקום, למשל כשהיא מגיעה לכניסה.</td></tr>
+      <tr><td class="id">[N-S5]</td><td class="h">H2 · התאמה לעולם</td><td>"9 ק"מ מהבית" הוא אומדן בקו אווירי, אבל היא קוראת אותו כמרחק נסיעה. "הכי קרוב לבית" עלול להיות רחוק יותר בתחבורה ציבורית. זמן ההגעה מופיע רק בכרטיס התור, אחרי הקביעה.</td><td>מסכים 1, 8</td><td><span class="sev s2">2</span></td><td class="rec">בתוצאות ובכרטיס ההפניה להציג זמן הגעה ("כ-25 דק׳ באוטובוס") לצד המרחק או במקומו, ולמיין "הכי קרוב" לפי זמן הגעה.</td></tr>
+      <tr><td class="id">[N-S6]</td><td class="h">H10 · עזרה ותיעוד<br>H9 · התאוששות</td><td>כשהמציאות לא מתאימה לצעד (הכניסה סגורה, המעלית לא עובדת), האפשרות היחידה היא "התקשרות למרפאה". בראיון היא סיפרה שבמרפאה "הרבה פעמים לא עונים" <span class="ts">21:22</span>, וזה בדיוק הרגע שבו היא בלחץ <span class="ts">02:29</span>.</td><td>מסכים 14, 15</td><td><span class="sev s2">2</span></td><td class="rec">כפתור "לא מוצאת את הדרך?" שמציע: תמונה של הכניסה, דרך חלופית (מעלית אחרת, כניסה נגישה), שעות מענה של המרפאה ומספר המוקד, ואם התור בעוד פחות מ-15 דקות, הודעה למרפאה "אני בדרך, מאחרת".</td></tr>
+      <tr><td class="id">[N-S7]</td><td class="h">H1 · נראות מצב</td><td>בהחלפת תור, ביטול התור הקודם מדווח רק בהודעה קופצת לשלוש שניות. מי שלא שמה לב לא יודעת אם יש לה עכשיו תור אחד או שניים.</td><td>זרימת "שינוי התור"</td><td><span class="sev s1">1</span></td><td class="rec">בכרטיס התור החדש, בפס הירוק: "התור נקבע. התור הקודם (יום ב׳ 7.12 · 16:00) בוטל".</td></tr>
+      <tr><td class="id">[N-S8]</td><td class="h">H6 · זיהוי במקום היזכרות</td><td>בערב שלפני, כרטיס רופאת המשפחה נמצא מתחת להפניה עם שתי ההצעות, ובמסך 390×844 רק הקצה העליון שלו נראה בלי לגלול. מי שמחפשת אותו בלי לגלול עוברת לחיפוש.</td><td>מסך 1</td><td><span class="sev s1">1</span></td><td class="rec">לצמצם את כרטיס ההפניה להצעה אחת כשהמסך צפוף, או להעלות את רופאת המשפחה לשורה קומפקטית מעל ההפניה.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot">מטלה 3 · שלב ב׳ · הערכה לפי ניילסן · עמוד 2</div>
+</section>
+
+<!-- page 3: Rachel findings 1 -->
+<section class="page">
+  <div class="grp ra"><h2>רייצ'ל: ממצאים והמלצות</h2><span>עמדת התינוקייה, 1920×1080 · מספרי המסכים לפי ה-PDF של שלב א׳</span></div>
+  <table class="find ra">
+    <thead><tr><th>מזהה</th><th>היוריסטיקה</th><th>הבעיה</th><th>איפה</th><th>חומרה</th><th>המלצה</th></tr></thead>
+    <tbody>
+      <tr><td class="id">[N-R1]</td><td class="h">H5 · מניעת שגיאות</td><td>המערכת מזהה האכלה כפולה רק בבדיקה של סוף המשמרת. ביונתן, שתי מדריכות רשמו האכלה ב-02:20 וב-02:22, וזה מתגלה ב-06:50. בזמן השמירה אין אזהרה, גם כשמישהי אחרת רשמה האכלה לפני שתי דקות. המשמעות האפשרית היא תינוק שקיבל שני בקבוקים.</td><td>מסכים 2, 11</td><td><span class="sev s3">3</span></td><td class="rec">בשמירת האכלה, אם נרשמה האכלה לאותו תינוק ב-30 הדקות האחרונות, להציג לפני השמירה: "אסנת רשמה ליונתן 120 מ"ל ב-02:20. זו אותה האכלה?" עם "כן, לא לשמור" ו"לא, זו האכלה נוספת". את הבדיקה של סוף המשמרת להשאיר כגיבוי.</td></tr>
+      <tr><td class="id">[N-R2]</td><td class="h">H5 · מניעת שגיאות<br>H3 · שליטה</td><td>מצב התצוגה לאם נסגר ב"סיום התצוגה" או ב-Esc, וכל מי שעומדת מול המסך יכולה ללחוץ. אם רייצ'ל ניגשת לתינוק שבוכה, האם יכולה לצאת ללוח המלא ולראות שמות של אמהות ותינוקות אחרים, חדרים ושעות. המידע הקליני מוסתר, אבל זו עדיין חשיפה שהמצב הזה נועד למנוע. <span class="ts">ת5 · 05:34</span></td><td>מסך 9</td><td><span class="sev s3">3</span></td><td class="rec">יציאה ממצב התצוגה רק על ידי הצוות: העברת כרטיס העובד שכבר משמש בכניסה <span class="ts">01:38</span>, או לחיצה ארוכה עם קוד קצר. אחרי שתי דקות בלי פעילות, לחזור לבד למסך ניטרלי ולא ללוח.</td></tr>
+      <tr><td class="id">[N-R3]</td><td class="h">H5 · מניעת שגיאות</td><td>שדה "אחר" בכמות מקבל כל מספר. 900 במקום 90 נשמר בלי שאלה, נכנס לסיכום המשמרת ולמצב התצוגה לאם. ההודעה עם "ביטול" מוצגת שמונה שניות בלבד, וקל לפספס אותה עם תינוק ביד.</td><td>מסך 2</td><td><span class="sev s2">2</span></td><td class="rec">אזהרה רכה כשהכמות רחוקה מהתוכנית: "900 מ"ל זה פי 10 מהמתוכנן (90). לשמור בכל זאת?". מעל 250 מ"ל לחסום, עם הסבר.</td></tr>
+      <tr><td class="id">[N-R4]</td><td class="h">H1 · נראות מצב</td><td>במצב לא מחובר הלוח נראה מלא ומעודכן, אבל הוא מציג רק את מה שנשמר בעמדה הזאת. אם מישהי תיעדה מעמדה אחרת, זה לא יופיע, ו"האכלה הבאה" תחושב לפי מידע חסר. שום דבר בלוח לא אומר ממתי המידע.</td><td>מסך 10</td><td><span class="sev s2">2</span></td><td class="rec">בפס הצהוב: "הלוח מעודכן נכון ל-01:32. רישומים מעמדות אחרות יופיעו כשהחיבור יחזור". כשהחיבור חוזר, להדגיש לרגע את השורות שהשתנו.</td></tr>
+      <tr><td class="id">[N-R5]</td><td class="h">H3 · שליטה וחופש</td><td>אחרי שמונה שניות, הדרך היחידה לתקן רישום היא למחוק ולהזין מחדש. אין עריכה של כמות או שעה. כפתורי "מחיקה" ברשימת הלילה הם קישורי טקסט קטנים, צמודים לרשומה, וזה בעייתי ביד אחת.</td><td>מסכים 2, 3</td><td><span class="sev s2">2</span></td><td class="rec">לחיצה על רשומה פותחת אותה לעריכה באותה מגירה, עם "שמירת השינוי" ו"מחיקה" כפתורים בגודל מלא. לשמור בהיסטוריה מי שינה ומתי.</td></tr>
+      <tr><td class="id">[N-R6]</td><td class="h">H6 · זיהוי במקום היזכרות</td><td>רחצה והערה מוסתרות מאחורי כפתור "⋯" בשורה, ושום דבר לא רומז שהן שם. רחצה היא אחד משלושת האירועים שחייבים לתעד. <span class="ts">02:05</span></td><td>מסך 1</td><td><span class="sev s2">2</span></td><td class="rec">כפתור "עוד" עם טקסט, או תפריט קטן עם תוויות ("רחצה", "הערה") במקום לפתוח ישר את המגירה בלשונית רחצה.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot">מטלה 3 · שלב ב׳ · הערכה לפי ניילסן · עמוד 3</div>
+</section>
+
+<!-- page 4: Rachel findings 2 + matrix -->
+<section class="page">
+  <div class="grp ra"><h2>רייצ'ל: ממצאים והמלצות (המשך)</h2><span></span></div>
+  <table class="find ra">
+    <thead><tr><th>מזהה</th><th>היוריסטיקה</th><th>הבעיה</th><th>איפה</th><th>חומרה</th><th>המלצה</th></tr></thead>
+    <tbody>
+      <tr><td class="id">[N-R7]</td><td class="h">H4 · עקביות</td><td>הכפתור "מידע קליני מוסתר" מציג מצב ולא פעולה. לא ברור אם לחיצה תסתיר או תציג. זה הכפתור הרגיש ביותר במסך, והוא נראה כמו שאר כפתורי הכותרת.</td><td>מסכים 1, 7</td><td><span class="sev s2">2</span></td><td class="rec">לכתוב את הפעולה: "הצגת מידע קליני" עם אייקון עין. כשהמידע פתוח: "הסתרה · 24 שנ׳" בצבע של המידע הרגיש.</td></tr>
+      <tr><td class="id">[N-R8]</td><td class="h">H9 · התאוששות משגיאות</td><td>הודעות שגיאה ("כתבי שעה בפורמט 00:45", "השעה שנבחרה עוד לא הגיעה") מופיעות בהודעה קופצת במרכז המסך למטה, רחוק מהשדה שבמגירה משמאל, ונעלמות אחרי כ-4 שניות. השדה עצמו לא מסומן.</td><td>מסך 4</td><td><span class="sev s2">2</span></td><td class="rec">הודעה מתחת לשדה, עם מסגרת אדומה ופוקוס על השדה, שנשארת עד שהשגיאה מתוקנת.</td></tr>
+      <tr><td class="id">[N-R9]</td><td class="h">H8 · עיצוב מינימליסטי<br>H4 · עקביות</td><td>הצהוב של "שימי לב" (אין חיבור) והענבר של מצב התצוגה לאם קרובים מאוד על רקע כהה. במבט חטוף, פס אופליין יכול להיראות כמו מצב משותף, ולהפך.</td><td>מסכים 9, 10</td><td><span class="sev s1">1</span></td><td class="rec">להרחיק את הגוונים (ענבר-כתום חם יותר לאם), ולהשאיר למצב האם סימן שאין לאף מצב אחר: מסגרת סביב כל המסך עם אייקון הלב.</td></tr>
+      <tr><td class="id">[N-R10]</td><td class="h">H10 · עזרה ותיעוד</td><td>"האכלה הבאה · משוער" לא מסביר על מה האומדן מבוסס. מדריכה חדשה לא יודעת אם זו הוראה מהדיאטנית או ניחוש של המערכת.</td><td>מסך 1</td><td><span class="sev s1">1</span></td><td class="rec">ריחוף או לחיצה על השעה מציגים: "לפי התוכנית: כל 3 שעות מההאכלה האחרונה (23:40)".</td></tr>
+      <tr><td class="id">[N-R11]</td><td class="h">H7 · גמישות ויעילות</td><td>המידע הקליני נסגר אחרי 30 שניות בלי אפשרות להאריך. מי שעוברת על חמישה תינוקות עם אחות צריכה לפתוח אותו שוב ושוב.</td><td>מסך 7</td><td><span class="sev s1">1</span></td><td class="rec">בפס האדום: "עוד 30 שניות". ההסתרה האוטומטית נשארת ברירת המחדל.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>מה עובד: היוריסטיקה אחר היוריסטיקה</h2>
+  <table class="mx">
+    <thead><tr><th>היוריסטיקה</th><th style="color:var(--sh)">שירן</th><th style="color:var(--ra)">רייצ'ל</th></tr></thead>
+    <tbody>
+      <tr><td>H1 · נראות מצב</td><td>"התור נקבע. הפרטים נשלחו גם ב-SMS" (4), "צעד 2 מתוך 5" (14), עדכון מהמרפאה עם שעה ומקור (14)</td><td>מחובר / לא מחובר עם מונה רשומות (10), ספירה לאחור של המידע הקליני (7), ✓ ו-✓✓ לבקשה (6)</td></tr>
+      <tr><td>H2 · התאמה לעולם</td><td>"הכי מוקדם" ו"הכי קרוב לבית" (1), "מרחוב יפת, ליד הסופר" (5)</td><td>המונחים של התינוקייה, "לפני שעה ו-17 דק׳", לשון לפי מין התינוק</td></tr>
+      <tr><td>H3 · שליטה וחופש</td><td>"לא להחליף" באמצע החלפה, ביטול עם "לא, להשאיר", חזרה לצעד קודם במסלול</td><td>"ביטול" לשמונה שניות (3), מחיקה עם שחזור, Esc סוגר מגירה וחלון</td></tr>
+      <tr><td>H4 · עקביות</td><td>השפה החזותית של האפליקציה הקיימת, ולכל צבע תפקיד אחד</td><td>אותם רכיבים בערכת לילה ויום (13), כפתור מלא אחד בכל מגירה</td></tr>
+      <tr><td>H5 · מניעת שגיאות</td><td>זכאות נבדקת לפני הבחירה (3), התור הקודם מבוטל רק אחרי שנקבע חדש</td><td>מידע קליני מוסתר כברירת מחדל ונסגר לבד (7), שעה עתידית נחסמת</td></tr>
+      <tr><td>H6 · זיהוי ולא היזכרות</td><td>כל הפרטים בכרטיס וב-SMS (4, 6), "הרופאה שלך" בחיפוש (10)</td><td>הלוח מראה את כל המצב בלי לפתוח תיקים (1), כפתורי "מתי" מראים את השעה שתירשם (2)</td></tr>
+      <tr><td>H7 · גמישות ויעילות</td><td>קביעה בלחיצה מההפניה במסך הבית (1), השלמה אוטומטית לתחום ולשם (7)</td><td>הכמות המתוכננת מסומנת מראש (2), נוכחות בלחיצה אחת (11)</td></tr>
+      <tr><td>H8 · מינימליזם</td><td>"הדרך לתור" מציג צעד אחד בכל פעם (14)</td><td>לוח אחד במקום תיק לכל אם, בלי מידע שלא צריך במשמרת</td></tr>
+      <tr><td>H9 · התאוששות משגיאות</td><td>תור שנתפס (12), אין תורים עם הצעה להרחיב (11), השלמה בלי תוצאה מציעה מילה אחרת</td><td>הודעת אופליין אומרת מה לעשות (10), בדיקת כפילויות לפני מסירה (11)</td></tr>
+      <tr><td>H10 · עזרה ותיעוד</td><td>"למה?" ליד כל רופא שהוסתר (9)</td><td>הערת הפרטיות מתחת ללוח (1), ההסבר בחלון מצב התצוגה לאם (8)</td></tr>
+    </tbody>
+  </table>
+  <div class="foot">מטלה 3 · שלב ב׳ · הערכה לפי ניילסן · עמוד 4 · מספרים בסוגריים עגולים הם מספרי מסכים ב-PDF של שלב א׳</div>
+</section>
+</body>
+</html>
