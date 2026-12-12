@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מטלה 3 · שלב ב׳ · סיכום בדיקות משתמשים והמלצות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+@page{size:A4;margin:12mm 13mm}
+:root{--ink:#1F2E4A;--text:#22303F;--muted:#56657F;--line:#DCE3EA;--tint:#EEF3F8;--sh:#2563EB;--ra:#156C80;
+  --ok:#106B45;--okb:#DFF3E9;--help:#6E4A00;--helpb:#FFF0CC;--bad:#A3302A;--badb:#FBE4E1;
+  --fd:"Rubik","Segoe UI",Arial,sans-serif;--fb:"Assistant","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:var(--fb);color:var(--text);font-size:10pt;line-height:1.48;direction:rtl;background:#fff}
+@media screen{body{background:#E9EDF2}.page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:12mm 13mm;box-shadow:0 2px 10px rgba(0,0,0,.12)}}
+.page{break-after:page;display:flex;flex-direction:column;gap:3.6mm}
+.page:last-child{break-after:auto}
+h1,h2,h3,p{margin:0}
+h1{font:700 21pt/1.2 var(--fd);color:var(--ink)}
+h2{font:700 13.5pt/1.25 var(--fd);color:var(--ink)}
+h3{font:700 10.5pt/1.3 var(--fd);color:var(--ink)}
+.eyebrow{font-size:8.5pt;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.muted{color:var(--muted)}
+.ts{font-variant-numeric:tabular-nums;color:var(--muted);font-size:8.3pt;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.id{font:700 8.6pt var(--fd);white-space:nowrap;direction:ltr;unicode-bidi:isolate;color:var(--c,var(--ink))}
+.head{border-bottom:2px solid var(--ink);padding-bottom:3.5mm;display:flex;flex-direction:column;gap:1.8mm}
+.meta{display:flex;flex-wrap:wrap;gap:1mm 6mm;color:var(--muted);font-size:9.3pt}
+.meta a{color:inherit}
+.grp{display:flex;align-items:baseline;gap:3mm;border-bottom:2px solid var(--c,var(--ink));padding-bottom:1.5mm}
+.grp h2{color:var(--c,var(--ink))}
+.grp span{color:var(--muted);font-size:9pt}
+.sh{--c:var(--sh)}.ra{--c:var(--ra)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm}
+.box{border:1px solid var(--line);border-radius:6px;padding:3mm 3.5mm;font-size:9.3pt;display:flex;flex-direction:column;gap:1.5mm}
+ul.d,ol.d{margin:0;padding-inline-start:5mm;display:flex;flex-direction:column;gap:1.1mm;font-size:9.3pt}
+table{border-collapse:collapse;width:100%;font-size:8.8pt;line-height:1.42}
+th,td{border-bottom:1px solid var(--line);padding:1.6mm 1.6mm;text-align:right;vertical-align:top}
+th{font:700 8.6pt var(--fd);color:var(--muted);border-bottom:1.5px solid var(--ink)}
+.callout{background:var(--tint);border-radius:6px;padding:3mm 4mm;font-size:9.3pt;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:2.5mm 3mm;display:flex;flex-direction:column;gap:.5mm}
+.kpi b{font:700 17pt/1 var(--fd);color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi span{font-size:8.6pt;color:var(--muted);line-height:1.3}
+/* success matrix */
+.mx th:first-child,.mx td:first-child{width:56mm}
+.mx td.c{text-align:center;white-space:nowrap}
+.mx th.c{text-align:center}
+.pill{display:inline-block;border-radius:4px;padding:.2mm 2mm;font:700 8.2pt var(--fd)}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.help{background:var(--helpb);color:var(--help)}.pill.bad{background:var(--badb);color:var(--bad)}
+.mx .t{font-size:7.8pt;color:var(--muted);font-variant-numeric:tabular-nums;margin-inline-start:1.5mm}
+.mx td{padding-top:1.1mm;padding-bottom:1.1mm}
+.mx tr.sep td{border-bottom:1.5px solid var(--c)}
+.legend{display:flex;gap:5mm;font-size:8.5pt;color:var(--muted);flex-wrap:wrap}
+/* findings */
+.obs td:first-child{width:17mm}
+.obs td:nth-child(2){width:23mm;font-weight:700;color:var(--ink)}
+.obs q{quotes:"\"" "\"";color:var(--ink);font-style:normal}
+.obs q::before{content:open-quote}.obs q::after{content:close-quote}
+.nv td:first-child{width:14mm}
+.nv td:nth-child(2){width:23mm;white-space:nowrap}
+.st{font:700 8.2pt var(--fd);white-space:nowrap}
+.st.y{color:var(--ok)}.st.p{color:var(--help)}.st.n{color:var(--muted)}.st.x{color:var(--bad)}
+.new{background:var(--tint);border-radius:6px;padding:2.6mm 3.5mm;font-size:9.2pt;display:flex;flex-direction:column;gap:1mm;border-inline-start:3px solid var(--c)}
+/* recommendations */
+.rec td:first-child{width:7mm;font:700 10pt var(--fd);color:var(--c,var(--ink))}
+.rec td:nth-child(2){width:15mm}
+.rec td:last-child{width:34mm;line-height:1.7}
+.pri{font:700 8pt var(--fd);border-radius:4px;padding:.2mm 1.6mm;white-space:nowrap}
+.pri.h{background:var(--badb);color:var(--bad)}.pri.m{background:var(--helpb);color:var(--help)}.pri.l{background:var(--tint);color:var(--muted)}
+.rec b{color:var(--ink)}
+.foot{margin-top:auto;font-size:8.3pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
+</style>
+</head>
+<body>
+
+<!-- page 1 -->
+<section class="page">
+  <div class="head">
+    <span class="eyebrow">מטלה 3 · שלב ב׳ · הערכת מערכת</span>
+    <h1>סיכום בדיקות המשתמשים והמלצות לשיפור</h1>
+    <div class="meta"><span>יואב רון · דן סוננבליק</span><span>יסודות בממשק משתמש</span><span>דצמבר 2026</span></div>
+    <div class="meta"><span><b>שירן:</b> <a href="https://ronyoav.github.io/UX-UI-EX3/shiran/" dir="ltr">ronyoav.github.io/UX-UI-EX3/shiran/</a></span><span><b>רייצ'ל:</b> <a href="https://ronyoav.github.io/UX-UI-EX3/rachel/" dir="ltr">ronyoav.github.io/UX-UI-EX3/rachel/</a></span></div>
+  </div>
+
+  <div class="cols">
+    <div class="box"><h3>מה נבדק</h3>
+      <p>ארבעה משתתפים, שניים לכל ממשק, עם 5 המשימות מתוכנית הבדיקות. כל מפגש צולם בטלפון, והסרטונים מצורפים להגשה.</p>
+      <p><b style="color:var(--sh)">P1, P2 · שירן.</b> P1 משתמש קבוע באפליקציה של קופת החולים. P2 משתמש בעיקר באפליקציה הצבאית ופחות באפליקציה של הקופה. שניהם עבדו על הטלפון שלהם.</p>
+      <p><b style="color:var(--ra)">P3, P4 · רייצ'ל.</b> הבדיקה נעשתה על מחשב נייד במסך מלא. המשתתפים החזיקו "תינוק" (כרית עטופה בשמיכה) ביד אחת ועבדו ביד השנייה, כמו בעמדה בתינוקייה.</p>
+    </div>
+    <div class="box"><h3>מה היה שונה מהתוכנית</h3>
+      <ul class="d">
+        <li><b>המפגשים היו קצרים:</b> 2–3 דקות אצל שירן ופחות משתי דקות אצל רייצ'ל, במקום 25 דקות. לא נאספו ציוני SEQ, ושאלות הסיום לא צולמו.</li>
+        <li><b>חשיבה בקול רם הייתה חלקית.</b> בשני הסרטונים של רייצ'ל הקריינות מתארת את הפעולות, ולכן כמעט אין שם ציטוטים של המשתתפים. את רוב הממצאים שם הוצאנו מהמסך.</li>
+        <li><b>P3 ו-P4 לא עובדים בתינוקייה.</b> לכן הבדיקה לא אומרת אם צוות אמיתי ירגיש את רגישות המידע כמו רייצ'ל.</li>
+        <li>ההקלטה של P4 נקטעה אחרי הפתיח וחוברה לסרטון אחד. לא חסר בה תוכן מהמשימות.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>16/20</b><span>משימות שהושלמו לבד, לפי קריטריון ההצלחה</span></div>
+    <div class="kpi"><b>1</b><span>משימה שהושלמה רק אחרי רמז מהמנחה</span></div>
+    <div class="kpi"><b>3</b><span>משימות שהושלמו חלקית, כולן משימה 5</span></div>
+    <div class="kpi"><b>2/19</b><span>ממצאי ניילסן שאושרו בבדיקה. 3 לא אושרו, ו-14 לא הופיעו או לא נבדקו.</span></div>
+  </div>
+
+  <div>
+    <table class="mx">
+      <thead><tr><th>משימה</th><th class="c">P1</th><th class="c">P2</th><th class="c">P3</th><th class="c">P4</th></tr></thead>
+      <tbody>
+        <tr class="sh"><td><b style="color:var(--sh)">ש1</b> · תור לאא"ג קרוב לבית</td><td class="c"><span class="pill ok">לבד</span><span class="t">22 שנ׳</span></td><td class="c"><span class="pill ok">לבד</span><span class="t">22 שנ׳</span></td><td></td><td></td></tr>
+        <tr class="sh"><td><b style="color:var(--sh)">ש2</b> · תור למחר אצל רופאת המשפחה</td><td class="c"><span class="pill ok">לבד</span><span class="t">12 שנ׳</span></td><td class="c"><span class="pill ok">לבד</span><span class="t">16 שנ׳</span></td><td></td><td></td></tr>
+        <tr class="sh"><td><b style="color:var(--sh)">ש3</b> · קרדיולוג עד 5 ק"מ, ומה אם אין</td><td class="c"><span class="pill ok">לבד</span><span class="t">19 שנ׳</span></td><td class="c"><span class="pill ok">לבד</span><span class="t">54 שנ׳</span></td><td></td><td></td></tr>
+        <tr class="sh"><td><b style="color:var(--sh)">ש4</b> · החלפת תור האא"ג ליום אחר</td><td class="c"><span class="pill ok">לבד</span><span class="t">24 שנ׳</span></td><td class="c"><span class="pill ok">לבד</span><span class="t">21 שנ׳</span></td><td></td><td></td></tr>
+        <tr class="sh sep"><td><b style="color:var(--sh)">ש5</b> · יום הביקור: איך מגיעים</td><td class="c"><span class="pill bad">חלקית</span><span class="t">24 שנ׳</span></td><td class="c"><span class="pill help">עם רמז</span><span class="t">39 שנ׳</span></td><td></td><td></td></tr>
+        <tr class="ra"><td><b style="color:var(--ra)">ר1</b> · תיעוד האכלה לפני רבע שעה</td><td></td><td></td><td class="c"><span class="pill ok">לבד</span><span class="t">23 שנ׳</span></td><td class="c"><span class="pill ok">לבד</span><span class="t">14 שנ׳</span></td></tr>
+        <tr class="ra"><td><b style="color:var(--ra)">ר2</b> · בקשה להעלות כמות ל-120 מ"ל</td><td></td><td></td><td class="c"><span class="pill ok">לבד</span><span class="t">9 שנ׳</span></td><td class="c"><span class="pill ok">לבד</span><span class="t">9 שנ׳</span></td></tr>
+        <tr class="ra"><td><b style="color:var(--ra)">ר3</b> · מצב תצוגה לאם של מיקה</td><td></td><td></td><td class="c"><span class="pill ok">לבד</span><span class="t">14 שנ׳</span></td><td class="c"><span class="pill ok">לבד</span><span class="t">10 שנ׳</span></td></tr>
+        <tr class="ra"><td><b style="color:var(--ra)">ר4</b> · תיעוד חיתול בלי חיבור</td><td></td><td></td><td class="c"><span class="pill ok">לבד</span><span class="t">15 שנ׳</span></td><td class="c"><span class="pill ok">לבד</span><span class="t">26 שנ׳</span></td></tr>
+        <tr class="ra"><td><b style="color:var(--ra)">ר5</b> · סיום המשמרת ומסירתה</td><td></td><td></td><td class="c"><span class="pill bad">חלקית</span><span class="t">6 שנ׳</span></td><td class="c"><span class="pill bad">חלקית</span><span class="t">12 שנ׳</span></td></tr>
+      </tbody>
+    </table>
+    <div class="legend" style="margin-top:1.5mm"><span>הזמן נמדד מסוף הקראת המשימה ועד שהמשתתף אמר שסיים או שהמסך הראה את התוצאה.</span><span><b>חלקית:</b> התוצאה הושגה, אבל לא כל קריטריוני ההצלחה מהתוכנית התקיימו.</span></div>
+  </div>
+
+  <div class="callout"><b>בשורה התחתונה:</b> ארבע המשימות הראשונות בכל ממשק עבדו מהר ובלי טעויות. ההחלטות ממטלה 2 שנבדקו בהן (זכאות מראש, מסך "אין תורים" שמציע המשך, תיעוד בדיעבד, מצב תצוגה לאם) עבדו. שתי הבעיות האמיתיות הופיעו במשימה 5, ובשני הממשקים: P3 ו-P4 מסרו משמרת בלי לטפל בהאכלה הכפולה ובלי לרשום נוכחות <span class="id">[U-P3-5]</span> <span class="id">[U-P4-5]</span>. P1 תיאר ניווט ב-Waze במקום את הדרך בתוך המרפאה <span class="id">[U-P1-5]</span>.</div>
+
+  <div class="foot">מזהי ממצאים: <span class="id">[U-P2-3]</span> הוא ממצא של משתתף P2 במשימה 3. מזהי <span class="id">[N-…]</span> מפנים להערכת ניילסן. חותמות הזמן הן לפי הסרטון של כל משתתף, ואצל P4 לפי הסרטון המחובר.</div>
+</section>
+
+<!-- page 2 · Shiran -->
+<section class="page sh">
+  <div class="grp"><h2>שירן · ממצאים לפי משימה</h2><span>P1, P2 · אפליקציה בנייד</span></div>
+
+  <table class="obs">
+    <thead><tr><th>מזהה</th><th>משימה</th><th>מה ראינו</th></tr></thead>
+    <tbody>
+      <tr><td><span class="id">[U-P1-1]</span></td><td>ש1 · אא"ג</td><td>P1 לחץ על "שינוי" בכרטיס ההפניה ובחר את המרחק הקצר ביותר: <q>אני אעשה שינוי של הקיים… הכי קרוב חמישה קילומטר</q> <span class="ts">00:24</span>. הוא מצא את השליטה במרחק בלי היסוס.</td></tr>
+      <tr><td><span class="id">[U-P2-1]</span></td><td>ש1 · אא"ג</td><td>P2 התחיל מההפניה במסך הבית ובחר בהצעה העליונה: <q>כתוב לי הכי קרוב לבית</q> <span class="ts">00:40</span>. התווית "הכי קרוב לבית" עשתה את העבודה.</td></tr>
+      <tr><td><span class="id">[U-P1-2]</span> <span class="id">[U-P2-2]</span></td><td>ש2 · רופאת משפחה</td><td>שניהם מצאו את ד"ר נועה לוי ואת התור למחר תוך 12–16 שניות: <q>הנה דוקטור נועה לוי, ומחר חמש וחצי</q> <span class="ts">P2 00:56</span>. אף אחד מהם לא חיפש "משפחה" בשדה החיפוש.</td></tr>
+      <tr><td><span class="id">[U-P1-3]</span></td><td>ש3 · קרדיולוג</td><td>במסך "אין תורים עד 5 ק"מ", P1 בחר בהרחבה מיד: <q>אין. אז אני מרחיב ל-15 וקובע ליום א׳</q> <span class="ts">01:04</span>. ההודעה נקראה כהצעה להמשיך, לא כמבוי סתום.</td></tr>
+      <tr><td><span class="id">[U-P2-3]</span></td><td>ש3 · קרדיולוג</td><td>P2 שאל <q>עד חמש דקות מהבית אמרנו?</q> <span class="ts">01:14</span>, ואחריו היו 18 שניות של שקט וחיפוש. הוא חושב על הדרך במונחי זמן, והממשק מדבר בקילומטרים. כשהגיע למסך הריק, הוא הציע בעצמו את שתי הדרכים שהמסך נותן: <q>אולי תור בשיחת וידאו, או שאני פשוט אלך לחמש עשרה קילומטר</q> <span class="ts">01:55</span>. המשימה הוקראה בשני חלקים, וזה האריך את הזמן.</td></tr>
+      <tr><td><span class="id">[U-P1-4]</span> <span class="id">[U-P2-4]</span></td><td>ש4 · החלפת תור</td><td>שניהם נכנסו לכרטיס התור ובחרו "שינוי התור" (<q>שינוי התור אני רואה פה</q> <span class="ts">P2 02:17</span>). אף אחד לא קבע תור שני מהחיפוש. P1 גם קרא את ההודעה על הביטול: <q>התור הקודם בוטל, כתוב</q> <span class="ts">01:34</span>.</td></tr>
+      <tr><td><span class="id">[U-P1-5]</span></td><td>ש5 · איך מגיעים</td><td>P1 פתח את כרטיס התור של רופאת המשפחה, ותשובתו לשאלה "איך מגיעים" הייתה <q>יש כאן ניווט בווייז</q> <span class="ts">01:56</span>. הוא לא פתח את "הדרך לתור" ולא הזכיר את הכניסה מרחוב יפת או את מעלית B. בכרטיס של תור שעוד לא הגיע יומו, Waze הוא כפתור מלא, ו"תצוגה מקדימה: הדרך לתור" הוא כפתור חלול שמתחתיו.</td></tr>
+      <tr><td><span class="id">[U-P2-5]</span></td><td>ש5 · איך מגיעים</td><td>P2 לא ידע מאיפה להתחיל, עד שהמנחה אמר <q>פשוט תיכנס לכרטיס של רופאת המשפחה</q> <span class="ts">02:35</span>. מרגע שהגיע לדרך, הוא תיאר אותה במלואה: כניסה מרחוב יפת ליד הסופר, לא מהכניסה הראשית, מעלית B, קומה 3. ומה הוא אמר עליה: <q>מסודר מאוד</q> <span class="ts">02:44</span>.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ממצאי ניילסן מול מה שקרה בבדיקה</h3>
+  <table class="nv">
+    <thead><tr><th>מזהה</th><th>סטטוס</th><th>הסבר</th></tr></thead>
+    <tbody>
+      <tr><td><span class="id">[N-S5]</span></td><td><span class="st y">אושר</span></td><td>P2 קרא את "5 ק"מ" כ"חמש דקות" ונתקע <span class="id">[U-P2-3]</span>.</td></tr>
+      <tr><td><span class="id">[N-S3]</span></td><td><span class="st x">לא אושר</span></td><td>P1 מצא את "שינוי" ושינה את המרחק בלי קושי <span class="id">[U-P1-1]</span>. את הבלבול בין שתי ההגדרות לא ראינו, כי אף אחד לא עבר בין הבית לחיפוש.</td></tr>
+      <tr><td><span class="id">[N-S7]</span></td><td><span class="st x">לא אושר</span></td><td>P1 קרא את ההודעה על הביטול בזמן <span class="id">[U-P1-4]</span>. P2 לא אמר כלום עליה, אז אצלו אין לנו נתון.</td></tr>
+      <tr><td><span class="id">[N-S8]</span></td><td><span class="st x">לא אושר</span></td><td>שניהם מצאו את רופאת המשפחה בפחות מ-20 שניות <span class="id">[U-P1-2]</span>. ייתכן שזה כי הטלפונים שלהם גבוהים מ-844 פיקסלים.</td></tr>
+      <tr><td><span class="id">[N-S1]</span> <span class="id">[N-S2]</span></td><td><span class="st n">לא הופיע</span></td><td>שניהם השתמשו ב"שינוי התור" מתוך הכרטיס <span class="id">[U-P1-4]</span>, ולכן אף אחד לא הגיע לתור כפול או לקיצור "לשנות או לבטל תור". הבעיה לא הופרכה, רק לא נבדקה.</td></tr>
+      <tr><td><span class="id">[N-S4]</span> <span class="id">[N-S6]</span></td><td><span class="st n">לא נבדק</span></td><td>אף משתתף לא הלך את הדרך צעד אחר צעד. P1 לא פתח אותה, ו-P2 קרא אותה כרשימה. כדי לבדוק את הממצאים האלה צריך משימה שבה הצעד לא מתאים למציאות.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="new"><b>ממצא חדש שההערכה פספסה: "הדרך לתור" מתחרה ב-Waze ומפסידה</b>
+    <p>בהערכה בדקנו את מסך הדרך עצמו, אבל לא את הכניסה אליו. בבדיקה אף משתתף לא הגיע לדרך בלי עזרה <span class="id">[U-P1-5]</span> <span class="id">[U-P2-5]</span>. כשהשאלה היא "איך מגיעים", כפתור Waze המלא עונה עליה מספיק טוב בעיני המשתמש. כך הערך המרכזי של הממשק, מה שקורה מהחניה ועד החדר, נשאר לא מוכר. חומרה מוצעת: 3. זו ההחלטה המרכזית ממטלה 2.</p></div>
+
+  <div class="foot">משך הסרטונים: P1 שתי דקות, P2 שלוש דקות ו-7 שניות. הזמנים של כל משימה בטבלה בעמוד 1.</div>
+</section>
+
+<!-- page 3 · Rachel -->
+<section class="page ra">
+  <div class="grp"><h2>רייצ'ל · ממצאים לפי משימה</h2><span>P3, P4 · עמדה <bdi dir="ltr">1920×1080</bdi>, יד אחת</span></div>
+
+  <table class="obs">
+    <thead><tr><th>מזהה</th><th>משימה</th><th>מה ראינו</th></tr></thead>
+    <tbody>
+      <tr><td><span class="id">[U-P3-1]</span> <span class="id">[U-P4-1]</span></td><td>ר1 · האכלה בדיעבד</td><td>שניהם בחרו "לפני 15 דק׳" ולא השאירו "עכשיו" (<q>שמירה, לפני רבע שעה</q> <span class="ts">P3 00:30</span>, <q>לפני רבע שעה, תמ"ל</q> <span class="ts">P4 00:27</span>). הרישום נשמר עם השעה הנכונה, תוך 14–23 שניות וביד אחת. תיעוד בדיעבד הוא הסיבה שבגללה בחרנו בכיוון הזה במטלה 2, וכאן הוא עבד.</td></tr>
+      <tr><td><span class="id">[U-P3-2]</span> <span class="id">[U-P4-2]</span></td><td>ר2 · בקשת כמות</td><td>שניהם מצאו את "עדיין רעב? בקשת עדכון כמות" ושלחו 120 מ"ל תוך 9 שניות (<q>עדיין רעב. אני מבקש להעלות ל-120</q> <span class="ts">P4 00:33</span>). הכפתור שהגדלנו אחרי הפיילוט נמצא מיד.</td></tr>
+      <tr><td><span class="id">[U-P3-3]</span></td><td>ר3 · תצוגה לאם</td><td>P3 בחר במצב התצוגה ישירות, בלי לחשוף קודם את המידע הקליני: <q>אני רוצה לראות את מיקה</q> <span class="ts">00:58</span>. היציאה מהמצב לא צולמה.</td></tr>
+      <tr><td><span class="id">[U-P4-3]</span></td><td>ר3 · תצוגה לאם</td><td>P4 הבין את מטרת המצב: <q>תצוגה לאמא, בלי הסימנים היותר רגישים</q> <span class="ts">00:49</span>. לפני כן הוא היסס: <q>שלהם או של מיקה?</q> <span class="ts">00:48</span>. מהכפתור לא ברור שהמצב מציג תינוק אחד בלבד.</td></tr>
+      <tr><td><span class="id">[U-P3-4]</span> <span class="id">[U-P4-4]</span></td><td>ר4 · בלי חיבור</td><td>שניהם המשיכו לתעד כשהפס הצהוב הופיע, ושמרו את החיתול של יונתן. כשהחיבור חזר, שניהם הצביעו על ההודעה שהרשומה עלתה (<q>כשהחיבור חוזר רואים שבאמת זה עלה</q> <span class="ts">P4 01:15</span>). אף אחד מהם לא שאל אם מה שמוצג בלוח עדכני.</td></tr>
+      <tr><td><span class="id">[U-P3-5]</span></td><td>ר5 · מסירה</td><td>P3 עבר למסך סוף המשמרת ולחץ מיד על "שליחת הסיכום" (<q>לוחצים על סיום משמרת וזהו</q> <span class="ts">01:22</span>), תוך 6 שניות. בפריים האחרון כרטיס 1 (נוכחות) עדיין מציג את הכפתור "כל 6 התינוקות נוכחים", ובכרטיס 2 עדיין יש שתי אזהרות צהובות: ההאכלה הכפולה של יונתן ובקשת הכמות הפתוחה של נועם. הסיכום נשלח בכל זאת.</td></tr>
+      <tr><td><span class="id">[U-P4-5]</span></td><td>ר5 · מסירה</td><td>אותו דבר אצל P4. הוא עבר על טבלת הסיכום (<q>אפשר לשים פה הערות על כל התינוקות</q> <span class="ts">01:23</span>) ושלח <span class="ts">01:31</span>, בלי לרשום נוכחות ובלי לבחור בין "מחיקת הכפולה" ל"שתיהן נכונות". המספרים 1, 2, 3 על הכרטיסים לא נקראו כסדר פעולות. הכפתור הגדול "שליחת הסיכום" נקרא כפעולה היחידה במסך.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ממצאי ניילסן מול מה שקרה בבדיקה</h3>
+  <table class="nv">
+    <thead><tr><th>מזהה</th><th>סטטוס</th><th>הסבר</th></tr></thead>
+    <tbody>
+      <tr><td><span class="id">[N-R1]</span></td><td><span class="st y">אושר, וחמור מההערכה</span></td><td>בהערכה כתבנו שהכפילות מתגלה מאוחר. בבדיקה היא התגלתה, ושני המשתתפים פשוט עברו עליה <span class="id">[U-P3-5]</span> <span class="id">[U-P4-5]</span>. הסיכום נשלח עם שתי ההאכלות, כלומר משמרת הבוקר מקבלת נתון שגוי.</td></tr>
+      <tr><td><span class="id">[N-R4]</span></td><td><span class="st p">לא הופרך</span></td><td>אף משתתף לא שאל אם הלוח עדכני <span class="id">[U-P3-4]</span>. זה תואם את הטענה שהלוח "נראה שלם", אבל בבדיקה לא היה מידע מעמדה אחרת, כך שגם לא נוצר נזק.</td></tr>
+      <tr><td><span class="id">[N-R3]</span> <span class="id">[N-R5]</span></td><td><span class="st n">לא הופיע</span></td><td>שניהם בחרו כמות מוגדרת ולא היו טעויות שצריך לתקן <span class="id">[U-P4-1]</span>.</td></tr>
+      <tr><td><span class="id">[N-R2]</span></td><td><span class="st n">לא נבדק</span></td><td>היציאה ממצב התצוגה לא צולמה, והמנחה לא שיחק את האם מול המסך.</td></tr>
+      <tr><td><span class="id">[N-R6]</span>–<span class="id">[N-R11]</span></td><td><span class="st n">לא נבדק</span></td><td>אף משימה לא נגעה ברחצה, במידע הקליני, בהודעות שגיאה או בצבעים.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="new"><b>ממצא חדש שההערכה פספסה: אפשר למסור משמרת עם צעדים פתוחים</b>
+    <p>בהערכה התייחסנו לבדיקה של סוף המשמרת כרשת ביטחון. בבדיקה ראינו שהיא לא עוצרת כלום: כפתור השליחה פעיל גם כשהנוכחות לא נרשמה וגם כשיש כפילות פתוחה <span class="id">[U-P3-5]</span> <span class="id">[U-P4-5]</span>. בסוף לילה, עם תינוק ביד, המשתמש לוחץ על הכפתור הכי בולט במסך. חומרה מוצעת: 3 (H5, מניעת שגיאות).</p></div>
+
+  <div class="foot">משך הסרטונים: P3 דקה ו-25 שניות, P4 דקה ו-34 שניות כולל הפתיח. התיאור נבנה בעיקר ממה שרואים על המסך בסרטון, ופחות מהדיבור.</div>
+</section>
+
+<!-- page 4 · recommendations -->
+<section class="page">
+  <div class="grp"><h2>המלצות לשיפור</h2><span>לפי סדר עדיפות. כל המלצה מפנה לממצאים שהיא נשענת עליהם.</span></div>
+
+  <table class="rec">
+    <thead><tr><th></th><th>עדיפות</th><th>המלצה</th><th>נשען על</th></tr></thead>
+    <tbody>
+      <tr class="ra"><td>1</td><td><span class="pri h">גבוהה</span></td><td><b>רייצ'ל · לא לאפשר מסירה עם צעד פתוח.</b> כל עוד הנוכחות לא נרשמה או שיש כפילות שלא הוכרעה, כפתור השליחה יראה מה חסר ("חסר: נוכחות · כפילות אחת אצל יונתן") ולחיצה עליו תוביל לצעד הפתוח. בקשת כמות פתוחה תישאר אזהרה שלא חוסמת, כי היא עוברת למשמרת הבוקר ממילא.</td><td><span class="id">[U-P3-5]</span> <span class="id">[U-P4-5]</span> <span class="id">[N-R1]</span></td></tr>
+      <tr class="ra"><td>2</td><td><span class="pri h">גבוהה</span></td><td><b>רייצ'ל · להקדים את זיהוי הכפילות לרגע השמירה.</b> זו ההמלצה מההערכה, והבדיקה מחזקת אותה. מי שרושמת האכלה 2 דקות אחרי רישום קודם תראה מיד "יונתן כבר קיבל האכלה ב-02:20, ומדריכה אחרת רשמה אותה. זו אותה האכלה?". כך ההכרעה נעשית כשהמידע עוד טרי, ולא בסוף המשמרת.</td><td><span class="id">[N-R1]</span> <span class="id">[U-P4-5]</span></td></tr>
+      <tr class="sh"><td>3</td><td><span class="pri h">גבוהה</span></td><td><b>שירן · להפוך את "הדרך לתור" לתשובה הראשית לשאלה "איך מגיעים".</b> בכרטיס התור יהיה אזור אחד בשם "איך מגיעים": שורת הכניסה ("מרחוב יפת, ליד הסופר · מעלית B · קומה 3") גלויה בלי לחיצה, "הדרך לתור" ככפתור הראשי, ו-Waze ככפתור משני. ביום הביקור הכרטיס בראש מסך הבית יפתח ישר לדרך.</td><td><span class="id">[U-P1-5]</span> <span class="id">[U-P2-5]</span></td></tr>
+      <tr class="sh"><td>4</td><td><span class="pri m">בינונית</span></td><td><b>שירן · להציג זמן נסיעה ליד המרחק.</b> "9 ק"מ · כ-20 דק׳ באוטובוס", גם בכרטיסים וגם בצ'יפים של החיפוש ("עד 20 דק׳"). המשתמש חושב בדקות, והממשק צריך לדבר באותה שפה.</td><td><span class="id">[U-P2-3]</span> <span class="id">[N-S5]</span></td></tr>
+      <tr class="ra"><td>5</td><td><span class="pri l">נמוכה</span></td><td><b>רייצ'ל · לכתוב על הכפתור את מי מציגים.</b> "תצוגה לאם · תינוק אחד" במקום "תצוגה לאם", והשם של התינוק בכותרת המצב מהרגע הראשון.</td><td><span class="id">[U-P4-3]</span></td></tr>
+      <tr class="ra"><td>6</td><td><span class="pri l">נמוכה</span></td><td><b>רייצ'ל · לשמור את פס "אין חיבור" ולהוסיף לו שעת עדכון.</b> המשתתפים המשיכו לתעד בלי לחשוש, וזה מה שרצינו. התוספת "הלוח מעודכן ל-02:41" עונה על הסיכון מההערכה בלי להפחיד.</td><td><span class="id">[U-P3-4]</span> <span class="id">[U-P4-4]</span> <span class="id">[N-R4]</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div class="box"><h3>מה להשאיר כמו שהוא</h3>
+      <ul class="d">
+        <li><b>שירן:</b> מסך "אין תורים" שמציע הרחבה או וידאו <span class="id">[U-P1-3]</span> <span class="id">[U-P2-3]</span>, "שינוי התור" מתוך הכרטיס <span class="id">[U-P1-4]</span> <span class="id">[U-P2-4]</span>, והתווית "הכי קרוב לבית" <span class="id">[U-P2-1]</span>.</li>
+        <li><b>רייצ'ל:</b> בחירת "לפני X דק׳" בתיעוד <span class="id">[U-P3-1]</span> <span class="id">[U-P4-1]</span>, הכפתור "עדיין רעב?" בגודל הנוכחי <span class="id">[U-P3-2]</span> <span class="id">[U-P4-2]</span>, והכניסה למצב התצוגה בלי לחשוף מידע קליני <span class="id">[U-P3-3]</span>.</li>
+      </ul></div>
+    <div class="box"><h3>מה לבדוק בסבב הבא</h3>
+      <ul class="d">
+        <li><b>ממצאים שלא נבדקו בפועל:</b> משימה שמובילה לתור כפול <span class="id">[N-S1]</span>, הליכה בדרך עם צעד שלא מתאים למציאות <span class="id">[N-S4]</span> <span class="id">[N-S6]</span>, ומנחה שמשחק את האם מול המסך <span class="id">[N-R2]</span>.</li>
+        <li><b>שיטה:</b> מפגש מלא של 25 דקות עם ציוני SEQ ושאלות הסיום, משתתף שמדבר בעצמו, ולפחות משתתפת אחת שעובדת בתינוקייה.</li>
+        <li>לבדוק מחדש את המלצות 1 ו-3 אחרי היישום, עם אותן משימות 5.</li>
+      </ul></div>
+  </div>
+
+  <div class="foot">מבוסס על 4 סרטוני הבדיקה ועל הערכת ניילסן (<span dir="ltr">nielsen-evaluation.pdf</span>). הממצאים החדשים, שהערכת ניילסן לא כללה, מסומנים במסגרת צבעונית בעמודים 2–3.</div>
+</section>
+
+</body>
+</html>
